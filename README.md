@@ -1,28 +1,31 @@
 # SepsisLens
 
+An early-warning monitor prototype for sepsis in intensive care. It replays de-identified ICU records hour by
+hour, scores each hour with an XGBoost model, and explains every alert with exact TreeSHAP values, next to the
+SIRS, qSOFA and partial SOFA rule scores.
+
 **Research prototype, not for clinical use.**
 
-**Live demo:** https://sepsislens-zfvypsxu5ndedth8zoxhdh.streamlit.app (eleven public sample records; the app may take a
-minute to wake up if nobody has opened it for a few days).
-
-SepsisLens is an early-warning monitor prototype for sepsis in intensive care. It replays
-de-identified ICU records hour by hour, scores each hour with an XGBoost model, and shows:
-
-- an AI alert with a per-alert explanation (exact TreeSHAP values);
-- SIRS, qSOFA and partial SOFA rule scores beside the model;
-- a workup list, a handover summary in Thai (rule based, with optional Gemini text if you supply
-  your own API key) and an audit log stored in SQLite.
-
-The screen text is in Thai. The project was developed by a team of two between 5 September and 20 November 2026. It was published
-later as a single commit, so the commit history does not show the development period.
+[Live demo](https://sepsislens-zfvypsxu5ndedth8zoxhdh.streamlit.app) (eleven public records; may take a minute to wake up) · [Model card](docs/MODEL_CARD.md) ·
+[![CI](https://github.com/solicwe/SepsisLens/actions/workflows/ci.yml/badge.svg)](https://github.com/solicwe/SepsisLens/actions/workflows/ci.yml)
 
 <p>
-  <img src="assets/screenshots/01-bed-detail.jpg" width="62%" alt="Bed view: vital signs, AI risk curve, SIRS and qSOFA, and the handover summary" />
-  <img src="assets/screenshots/02-ward-overview.jpg" width="36%" alt="Ward overview sorted by alert level" />
+  <img src="assets/screenshots/01-bed-detail.jpg" width="49%" alt="Bed view: vital signs, AI risk curve, SIRS and qSOFA, and the handover summary" />
+  <img src="assets/screenshots/02-ward-overview.jpg" width="49%" alt="Ward overview sorted by alert level" />
 </p>
 
-<sub>Screenshots show the replay of public PhysioNet Challenge 2019 records (de-identified, CC BY 4.0) with the default
-model, at hour 36 of the replay.</sub>
+<sub>Public PhysioNet Challenge 2019 records (CC BY 4.0) with the default model, hour 36 of the replay. Screen text is in Thai.</sub>
+
+## Highlights
+
+- Hourly AUROC 0.804 on a held-out test split of 8,068 patients, with the drop on other ICU datasets reported
+  beside it (0.61 and 0.52).
+- A workup list, a Thai handover summary (rule based, with optional Gemini text if you supply your own API key)
+  and an audit log stored in SQLite.
+- A model loads only when its files match the SHA-256 checksums in its manifest.
+- 323 tests, run in CI on Python 3.12 and 3.13.
+- Developed by a team of two between 5 September and 20 November 2026, and published later as a single commit,
+  so the commit history does not show the development period.
 
 ## Models
 
