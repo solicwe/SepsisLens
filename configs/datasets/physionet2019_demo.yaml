@@ -1,0 +1,6 @@
+# Eleven public PhysioNet/CinC Challenge 2019 records for the online demo (doi:10.13026/v64v-d857, CC BY 4.0).
+adapter: physionet2019
+root: "."                    # relative to the project root
+sites:
+  A: demo_data/setA
+  B: demo_data/setB

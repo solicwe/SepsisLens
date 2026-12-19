@@ -91,6 +91,19 @@ python run_monitor.py
 
 Open the address shown in the terminal (normally http://localhost:8501).
 
+## Try it without the dataset
+
+`demo_data/` holds eleven public Challenge 2019 records, so the monitor runs without downloading anything:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run demo_app.py
+```
+
+To host it online, deploy the repository on Streamlit Community Cloud with `demo_app.py` as the main file
+and Python 3.12. The demo uses the same model and screens as `run_monitor.py`; only the patient list is
+limited to the eleven records.
+
 ## Test
 
 ```bash

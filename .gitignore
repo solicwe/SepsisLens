@@ -29,3 +29,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+
+# Public demo records (see demo_data/README.md)
+!demo_data/
+!demo_data/**/*.psv
