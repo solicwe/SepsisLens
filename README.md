@@ -82,7 +82,7 @@ Medicine, doi:10.1097/CCM.0000000000004145.
 
 ## Run
 
-Requires Python 3.11 or newer. Download the Challenge 2019 data first and place the two folders
+Requires Python 3.12 or newer (the pinned xgboost 3.4.1 does not install on 3.11). Download the Challenge 2019 data first and place the two folders
 `training_setA` and `training_setB` in the project root.
 
 ```bash
