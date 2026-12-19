@@ -2,7 +2,7 @@
 name = "sepsislens"
 version = "2.0.0"
 description = "SepsisLens: sepsis early-warning and clinical decision support research prototype (not for clinical use)"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "streamlit>=1.61",
     "pandas>=2.2",
