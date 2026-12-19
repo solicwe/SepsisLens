@@ -13,6 +13,14 @@ de-identified ICU records hour by hour, scores each hour with an XGBoost model, 
 The screen text is in Thai. The project was developed by a team of two between 5 September and 20 November 2026. It was published
 later as a single commit, so the commit history does not show the development period.
 
+<p>
+  <img src="assets/screenshots/01-bed-detail.jpg" width="62%" alt="Bed view: vital signs, AI risk curve, SIRS and qSOFA, and the handover summary" />
+  <img src="assets/screenshots/02-ward-overview.jpg" width="36%" alt="Ward overview sorted by alert level" />
+</p>
+
+<sub>Screenshots show the replay of public PhysioNet Challenge 2019 records (de-identified, CC BY 4.0) with the default
+model, at hour 36 of the replay.</sub>
+
 ## Models
 
 | Model ID | Inputs | Use |
