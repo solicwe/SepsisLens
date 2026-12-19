@@ -2,6 +2,9 @@
 
 **Research prototype, not for clinical use.**
 
+**Live demo:** https://sepsislens-zfvypsxu5ndedth8zoxhdh.streamlit.app (eleven public sample records; the app may take a
+minute to wake up if nobody has opened it for a few days).
+
 SepsisLens is an early-warning monitor prototype for sepsis in intensive care. It replays
 de-identified ICU records hour by hour, scores each hour with an XGBoost model, and shows:
 
@@ -100,9 +103,8 @@ python -m pip install -r requirements.txt
 streamlit run demo_app.py
 ```
 
-To host it online, deploy the repository on Streamlit Community Cloud with `demo_app.py` as the main file
-and Python 3.12. The demo uses the same model and screens as `run_monitor.py`; only the patient list is
-limited to the eleven records.
+The online demo above is this file deployed on Streamlit Community Cloud with Python 3.12.
+It uses the same model and screens as `run_monitor.py`; only the patient list is limited to the eleven records.
 
 ## Test
 
