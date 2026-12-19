@@ -10,7 +10,8 @@ de-identified ICU records hour by hour, scores each hour with an XGBoost model, 
 - a workup list, a handover summary in Thai (rule based, with optional Gemini text if you supply
   your own API key) and an audit log stored in SQLite.
 
-The screen text is in Thai. The project was developed by a team of two.
+The screen text is in Thai. The project was developed by a team of two between 5 September and 20 November 2026. It was published
+later as a single commit, so the commit history does not show the development period.
 
 ## Models
 
@@ -88,7 +89,7 @@ Open the address shown in the terminal (normally http://localhost:8501).
 python -m pytest
 ```
 
-Tests that need the dataset are skipped when it is not present.
+The suite has 323 tests. Without the datasets, 11 of them are skipped and the rest pass.
 
 ## Model integrity
 
