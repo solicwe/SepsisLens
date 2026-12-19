@@ -1,0 +1,49 @@
+# SepsisLens application config. A hospital customises the system by editing YAML only.
+# Point SEPSISLENS_CONFIG at another copy of this file to run a different site.
+hospital_name: "ICU สาธิต (PhysioNet 2019 replay)"
+ward: "ICU-1"
+dataset: datasets/physionet2019.yaml        # swap to datasets/<your hospital>.yaml for Thai data
+model: model.yaml
+clinical_thresholds: clinical_thresholds.yaml
+alert_policy: alert_policy.yaml
+database_dir: simulation_runs
+source: replay                              # replay (PhysioNet demo) | live (inbox fed by the hospital, see live:)
+auth:
+  mode: demo                                # demo: no login, the screen says so | local: username + password
+  user_db: users.db                         # inside database_dir; create accounts with scripts/manage_users.py
+  session_hours: 12
+  permissions: permissions.yaml
+antibiogram: antibiogram.yaml               # hospital empirical-antibiotic guidance by infection source
+live:                                       # used only when source: live (see docs/LIVE_INTEGRATION.md)
+  dataset: datasets/live_inbox.yaml         # FHIR R4 bundles / HL7 v2 ORU files dropped by the interface engine
+  close_after_minutes: 60                   # an ICU hour is scored once it ended this long ago (late results)
+  refresh_seconds: 30
+simulation:
+  bed_counts: [4, 8, 12, 20]       # presets shown on the setup screen; any count from 1 to 20 can be chosen
+  default_beds: 4
+  seconds_per_hour: 2.0
+  # Demo ward, bed 01 upward. A ward of N beds takes the first N entries.
+  # Record IDs of the public PhysioNet 2019 set, chosen offline so a demo shows varied situations.
+  # Outcome labels are not available to the engine or the screen. Not all records are from the
+  # held-out test split.
+  demo_roster:
+    - {site: A, patient_id: p016905}
+    - {site: A, patient_id: p000438}
+    - {site: B, patient_id: p108381}
+    - {site: A, patient_id: p000009}
+    - {site: A, patient_id: p000029}
+    - {site: B, patient_id: p100004}
+    - {site: A, patient_id: p000784}
+    - {site: A, patient_id: p000079}
+    - {site: B, patient_id: p115743}
+    - {site: A, patient_id: p000001}
+    - {site: B, patient_id: p100012}
+    - {site: A, patient_id: p000161}
+    - {site: B, patient_id: p118539}
+    - {site: A, patient_id: p000290}
+    - {site: B, patient_id: p102128}
+    - {site: A, patient_id: p000393}
+    - {site: B, patient_id: p115826}
+    - {site: A, patient_id: p000152}
+    - {site: B, patient_id: p114352}
+    - {site: B, patient_id: p111035}

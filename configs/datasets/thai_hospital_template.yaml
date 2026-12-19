@@ -1,0 +1,90 @@
+# Template for a Thai hospital dataset. Copy, rename, fill in, then set
+#   dataset: datasets/<your file>.yaml
+# in configs/app.yaml. No code change is needed.
+# Full walk-through: docs/THAI_DATASET_INTEGRATION_GUIDE.md
+adapter: thai_hospital
+site: "TH-HOSP-01"                 # hospital code used on the monitor and in the audit log
+format: wide_csv                   # wide_csv | long_csv | fhir_bundle
+path: data/thai/icu_export.csv     # one file or a glob such as data/thai/*.csv
+encoding: utf-8-sig                # use cp874 / tis-620 for legacy Thai Windows exports
+aggregate: last                    # value kept when several results fall in one ICU hour: last|mean|median|min|max
+reject_implausible: true           # blank physically impossible values and count them
+
+patient_id:
+  column: an                       # admission number (never the national ID or HN in research data)
+
+time:
+  column: chart_datetime
+  icu_admit_column: icu_admit_datetime   # omit to count hours from the first measurement
+  calendar: buddhist               # buddhist (พ.ศ.) | gregorian (ค.ศ.)
+  dayfirst: true                   # 10/11/2569 = 10 November
+  format: null                     # optional strptime format, e.g. "%d/%m/%Y %H:%M"
+
+static:                            # per-admission constants
+  Age: {column: age_years}
+  Gender: {column: sex, map: {"ชาย": 1, "หญิง": 0, "M": 1, "F": 0}}
+  Unit1: {value: 1}                # 1 = medical ICU
+  Unit2: {value: 0}                # 1 = surgical ICU
+  HospAdmTime: {value: 0}          # hours from hospital admission to ICU admission (negative = earlier)
+
+# ---- wide_csv: canonical variable -> source column and its unit -------------------------
+# Units are converted automatically. Known units per variable: sepsislens.adapters.datasets.units
+columns:
+  HR:              {column: pulse,       unit: "/min"}
+  O2Sat:           {column: spo2,        unit: "%"}
+  Temp:            {column: temp,        unit: "C"}
+  SBP:             {column: sbp,         unit: "mmHg"}
+  DBP:             {column: dbp,         unit: "mmHg"}
+  MAP:             {column: map,         unit: "mmHg"}
+  Resp:            {column: rr,          unit: "/min"}
+  FiO2:            {column: fio2,        unit: "%"}
+  GCS:             {column: gcs,         unit: ""}
+  WBC:             {column: wbc,         unit: "cells/uL"}
+  Platelets:       {column: plt,         unit: "cells/uL"}
+  Hgb:             {column: hb,          unit: "g/dL"}
+  Hct:             {column: hct,         unit: "%"}
+  Creatinine:      {column: cr,          unit: "mg/dL"}      # use "umol/L" if the LIS reports SI
+  BUN:             {column: bun,         unit: "mg/dL"}
+  Lactate:         {column: lactate,     unit: "mmol/L"}
+  Bilirubin_total: {column: tbil,        unit: "mg/dL"}
+  Glucose:         {column: glucose,     unit: "mg/dL"}
+  Potassium:       {column: k,           unit: "mmol/L"}
+  HCO3:            {column: hco3,        unit: "mmol/L"}
+  pH:              {column: ph,          unit: ""}
+  PaCO2:           {column: pco2,        unit: "mmHg"}
+  PaO2:            {column: po2,         unit: "mmHg"}
+  UrineOutput:     {column: urine_ml_kg_h, unit: "mL/kg/h"}
+  Weight:          {column: weight,      unit: "kg"}
+
+# ---- long_csv / fhir_bundle: canonical variable -> item codes ----------------------------
+# Used instead of `columns` when format is long_csv or fhir_bundle. LOINC codes below are the
+# common ones; confirm each against your LIS mapping table before use.
+long:
+  code_column: item_code
+  value_column: result_value
+  unit_column: result_unit         # omit when the export has no unit column
+codes:
+  HR:              {codes: ["8867-4"],            unit: "/min"}
+  Resp:            {codes: ["9279-1"],            unit: "/min"}
+  O2Sat:           {codes: ["59408-5"],           unit: "%"}      # pulse oximetry
+  SaO2:            {codes: ["2708-6"],            unit: "%"}      # arterial blood gas (not SpO2)
+  Temp:            {codes: ["8310-5"],            unit: "C"}
+  SBP:             {codes: ["8480-6"],            unit: "mmHg"}
+  DBP:             {codes: ["8462-4"],            unit: "mmHg"}
+  MAP:             {codes: ["8478-0"],            unit: "mmHg"}
+  FiO2:            {codes: ["3150-0"],            unit: "%"}
+  GCS:             {codes: ["9269-2"],            unit: ""}
+  WBC:             {codes: ["6690-2"],            unit: "x10^3/uL"}
+  Platelets:       {codes: ["777-3"],             unit: "x10^3/uL"}
+  Hgb:             {codes: ["718-7"],             unit: "g/dL"}
+  Hct:             {codes: ["4544-3"],            unit: "%"}
+  Creatinine:      {codes: ["2160-0"],            unit: "mg/dL"}
+  BUN:             {codes: ["3094-0"],            unit: "mg/dL"}
+  Lactate:         {codes: ["2524-7", "32693-4"], unit: "mmol/L"}
+  Bilirubin_total: {codes: ["1975-2"],            unit: "mg/dL"}
+  Glucose:         {codes: ["2345-7"],            unit: "mg/dL"}
+  Potassium:       {codes: ["2823-3"],            unit: "mmol/L"}
+  HCO3:            {codes: ["1963-8"],            unit: "mmol/L"}
+  pH:              {codes: ["2744-1"],            unit: ""}
+  PaCO2:           {codes: ["2019-8"],            unit: "mmHg"}
+  PaO2:            {codes: ["2703-7"],            unit: "mmHg"}

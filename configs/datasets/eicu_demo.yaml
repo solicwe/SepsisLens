@@ -1,0 +1,68 @@
+# eICU Collaborative Research Database Demo (open access, ODbL): https://physionet.org/content/eicu-crd-demo/2.0.1/
+# Downloaded into data/eicu-crd-demo-2.0.1. Lab names are those of the release (checked against
+# lab.labname on 2026-11-12). Units are US conventional, as in PhysioNet 2019.
+adapter: eicu
+root: data/eicu-crd-demo-2.0.1
+site: EICU
+aggregate: last
+max_hours: 336                       # two weeks, as long as the longest PhysioNet 2019 records
+care_units:                          # exact match on patient.unittype; other unit types are "unknown"
+  Unit1: [MICU]
+  Unit2: [SICU]
+labs:
+  Lactate: [lactate]
+  Creatinine: [creatinine]
+  BUN: [BUN]
+  Bilirubin_total: [total bilirubin]
+  Bilirubin_direct: [direct bilirubin]
+  Platelets: [platelets x 1000]
+  WBC: [WBC x 1000]
+  Bands: [-bands]
+  Hgb: [Hgb]
+  Hct: [Hct]
+  Glucose: [glucose]
+  HCO3: [bicarbonate, HCO3]
+  Chloride: [chloride]
+  Potassium: [potassium]
+  Calcium: [calcium]
+  Magnesium: [magnesium]
+  Phosphate: [phosphate]
+  AST: [AST (SGOT)]
+  Alkalinephos: [alkaline phos.]
+  PTT: [PTT]
+  Fibrinogen: [fibrinogen]
+  pH: [pH]
+  PaCO2: [paCO2]
+  PaO2: [paO2]
+  BaseExcess: [Base Excess]
+  SaO2: [O2 Sat (%)]
+  TroponinI: [troponin - I]
+  FiO2: [FiO2]
+lab_units:
+  Lactate: mmol/L
+  Creatinine: mg/dL
+  BUN: mg/dL
+  Bilirubin_total: mg/dL
+  Bilirubin_direct: mg/dL
+  Platelets: K/uL
+  WBC: K/uL
+  Bands: "%"
+  Hgb: g/dL
+  Hct: "%"
+  Glucose: mg/dL
+  HCO3: mmol/L
+  Chloride: mmol/L
+  Potassium: mmol/L
+  Calcium: mg/dL
+  Magnesium: mg/dL
+  Phosphate: mg/dL
+  AST: U/L
+  Alkalinephos: U/L
+  PTT: s
+  Fibrinogen: mg/dL
+  pH: ""
+  PaCO2: mmHg
+  PaO2: mmHg
+  BaseExcess: mmol/L
+  SaO2: "%"
+  TroponinI: ng/mL

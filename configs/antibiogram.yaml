@@ -1,0 +1,16 @@
+# Hospital empirical antimicrobial guidance, by suspected infection source.
+# FILLED IN BY THE HOSPITAL (infectious-disease team / pharmacy) from its own antibiogram.
+# The program never suggests a drug or dose by itself (AGENTS.md invariant 8). When a source has
+# guidance here, the antimicrobial step shows it, quoted, with the version below. When it is
+# empty, the step says the hospital guidance has not been configured.
+version: ""            # e.g. "Antibiogram 2026, approved by the ID committee 2026-10-01"
+approved_by: ""
+sources:
+  lung: ""
+  urinary: ""
+  abdominal: ""
+  skin_soft_tissue: ""
+  catheter: ""
+  cns: ""
+  other: ""
+  unknown: ""

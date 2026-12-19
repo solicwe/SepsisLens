@@ -1,0 +1,39 @@
+{
+  "model_id": "xgb_clinical_v2_notime",
+  "kind": "xgb_engineered",
+  "files": {
+    "xgb_model.json": "3399acbf839563489627ca6969a1685b9fb02e07451180f5eeff65087dcd8720",
+    "feature_spec.json": "5cd567b35c11175661b13f54f61644e62ee783880504b0ddd512e54a89b2aea0",
+    "calibrator.json": "098d540895cd0578771e4fccd601de90adb4cb205e4cfb4cbfbcccd265a43d70"
+  },
+  "threshold": 0.045440319925546646,
+  "calibrator": "calibrator.json",
+  "description": "v2 recipe without admission context and without features that track ICU time (train_notime.py).",
+  "extra": {
+    "split_seed": 42,
+    "false_alarm_budget": 0.5,
+    "rounds": 78,
+    "threshold_profiles": {
+      "high_sensitivity": {
+        "name": "high_sensitivity",
+        "label_th": "v2 ไม่ขึ้นกับเวลานอน ICU",
+        "threshold": 0.045440319925546646,
+        "rule": "validation, budget 0.5",
+        "validation": {
+          "patient_sensitivity_any_time": 0.6774744027303754,
+          "patient_early_detection_rate": 0.49658703071672355,
+          "false_alert_patient_rate": 0.18526934901751102,
+          "false_alerts_per_100_negative_patient_hours": 0.4997674242506193,
+          "lead_time_hours_median": 29.0
+        },
+        "test": {
+          "patient_sensitivity_any_time": 0.6524701873935264,
+          "patient_early_detection_rate": 0.4514480408858603,
+          "false_alert_patient_rate": 0.18567036492447533,
+          "false_alerts_per_100_negative_patient_hours": 0.503127795909053,
+          "lead_time_hours_median": 28.0
+        }
+      }
+    }
+  }
+}

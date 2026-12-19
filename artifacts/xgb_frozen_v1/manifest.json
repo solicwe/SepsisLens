@@ -1,0 +1,41 @@
+{
+  "model_id": "xgb_frozen_v1",
+  "kind": "xgb_raw40",
+  "files": {
+    "xgb_model.json": "40115be046db4f66fa4ba9027744576ee6e127ac825d43a553a5b633d07313f5",
+    "sepsis_imputer.joblib": "21dbb00e38266e08c19192f9cd0259094396061af650817c6bdbf2869f4ef697",
+    "calibrator.json": "3906ee5fd06ef0fcf7c1989f71b2e5be7f83ffb932ea767fbba51b277f16819c"
+  },
+  "threshold": 0.629168272018,
+  "calibrator": "calibrator.json",
+  "description": "SepsisLens V1 frozen XGBoost on 40 raw PhysioNet 2019 features; patient forward-fill then train-median imputation.",
+  "extra": {
+    "threshold_origin": "validation, max early-detection rate under 0.5 first-alert events per 100 negative patient-hours (see 02_.../threshold_origin_audit.md)",
+    "expected_sha256_v1_verification": {
+      "xgb_model.json": "40115be046db4f66fa4ba9027744576ee6e127ac825d43a553a5b633d07313f5",
+      "sepsis_imputer.joblib": "21dbb00e38266e08c19192f9cd0259094396061af650817c6bdbf2869f4ef697"
+    },
+    "threshold_profiles": {
+      "frozen": {
+        "name": "frozen",
+        "label_th": "V1 อ้างอิง (frozen)",
+        "threshold": 0.629168272018,
+        "rule": "frozen V1 threshold; reproduced on validation at the 0.5 budget",
+        "validation": {
+          "patient_sensitivity_any_time": 0.6467576791808873,
+          "patient_early_detection_rate": 0.5221843003412969,
+          "false_alert_patient_rate": 0.18379895735864188,
+          "false_alerts_per_100_negative_patient_hours": 0.4958010161216461,
+          "lead_time_hours_median": 37.0
+        },
+        "test": {
+          "patient_sensitivity_any_time": 0.6524701873935264,
+          "patient_early_detection_rate": 0.5093696763202725,
+          "false_alert_patient_rate": 0.18286325357572517,
+          "false_alerts_per_100_negative_patient_hours": 0.4955211121696073,
+          "lead_time_hours_median": 37.0
+        }
+      }
+    }
+  }
+}

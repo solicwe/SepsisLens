@@ -1,0 +1,1111 @@
+{
+  "created": "2026-11-11T13:56:24+00:00",
+  "dataset": "physionet2019",
+  "false_alarm_budget": 0.5,
+  "split": {
+    "seed": 42,
+    "sizes": {
+      "train": 24201,
+      "validation": 8067,
+      "test": 8068
+    },
+    "sha256_of_sorted_ids": {
+      "train": "05a63b37538e808fda8fee4603f43c3b2902db73cfb400e94d5f022120be2e72",
+      "validation": "9193ce7b82ae4faa84ed8eaef391bd8b625b0587159ffe68a5a6ad712618457f",
+      "test": "cd8e21462708f9ad8cfd77dccb71b1cb6d505862f27ba589aa52519fbe3fa3a2"
+    },
+    "rows": {
+      "train": 930647,
+      "validation": 312005,
+      "test": 309558
+    },
+    "positive_patients": {
+      "train": 1759,
+      "validation": 586,
+      "test": 587
+    }
+  },
+  "models": {
+    "xgb_frozen_v1": {
+      "fingerprint": "0420184d24151033",
+      "threshold": 0.629168272018,
+      "batch_vs_live_max_abs_diff": 0.0,
+      "threshold_reproduction": {
+        "threshold": 0.6291682720184326,
+        "early_detected": 306,
+        "false_alert_patients": 1375,
+        "budget_used": 0.4958010161216461,
+        "candidates": 7277,
+        "feasible": 1868,
+        "matches_frozen": true
+      },
+      "calibrator_default": "platt",
+      "platt": {
+        "slope": 0.8331540493516102,
+        "intercept": -3.4885118642604587
+      },
+      "threshold_profiles": {
+        "frozen": {
+          "name": "frozen",
+          "label_th": "V1 \u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07 (frozen)",
+          "threshold": 0.629168272018,
+          "rule": "frozen V1 threshold; reproduced on validation at the 0.5 budget",
+          "validation": {
+            "patient_sensitivity_any_time": 0.6467576791808873,
+            "patient_early_detection_rate": 0.5221843003412969,
+            "false_alert_patient_rate": 0.18379895735864188,
+            "false_alerts_per_100_negative_patient_hours": 0.4958010161216461,
+            "lead_time_hours_median": 37.0
+          },
+          "test": {
+            "patient_sensitivity_any_time": 0.6524701873935264,
+            "patient_early_detection_rate": 0.5093696763202725,
+            "false_alert_patient_rate": 0.18286325357572517,
+            "false_alerts_per_100_negative_patient_hours": 0.4955211121696073,
+            "lead_time_hours_median": 37.0
+          }
+        }
+      },
+      "validation": {
+        "discrimination": {
+          "rows": 312005,
+          "positive_rows": 5575,
+          "prevalence_rows": 0.017868303392573837,
+          "auroc_hourly": 0.7906245717900737,
+          "auprc_hourly": 0.08166700578034404,
+          "auroc_patient_max_score": 0.8202383467012906,
+          "auprc_patient_max_score": 0.42607140555378253
+        },
+        "alerts": {
+          "threshold": 0.629168272018,
+          "patients": 8067,
+          "positive_patients": 586,
+          "negative_patients": 7481,
+          "patient_sensitivity_any_time": 0.6467576791808873,
+          "patient_early_detection_rate": 0.5221843003412969,
+          "false_alert_patients": 1375,
+          "false_alert_patient_rate": 0.18379895735864188,
+          "false_alerts_per_100_negative_patient_hours": 0.4958010161216461,
+          "negative_patient_hours": 277329.0,
+          "lead_time_eligible_patients": 504,
+          "lead_time_detected_patients": 340,
+          "lead_time_hours_median": 37.0,
+          "lead_time_hours_mean": 57.48235294117647,
+          "lead_time_hours_p25": 13.0,
+          "lead_time_hours_p75": 85.0,
+          "alerts_before_reference": 327,
+          "alerts_within_12h_before_reference": 65
+        },
+        "calibration": {
+          "raw_score": {
+            "brier": 0.11078853466026058,
+            "ece_10_bins": 0.24728774652090993,
+            "mean_predicted": 0.2651560499134838,
+            "observed_rate": 0.017868303392573837,
+            "reliability": [
+              {
+                "n": 31201,
+                "mean_predicted": 0.049328084021469064,
+                "observed_rate": 0.001762764013973911
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.08341204498389078,
+                "observed_rate": 0.0029806736963558862
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.11252053957452209,
+                "observed_rate": 0.005320342296721259
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.14418203510172814,
+                "observed_rate": 0.006185699176308452
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.1799424812410211,
+                "observed_rate": 0.007403608858690427
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.2244983339944902,
+                "observed_rate": 0.010192307692307691
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.28328751537089164,
+                "observed_rate": 0.014326923076923077
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.3642674566270449,
+                "observed_rate": 0.019487179487179488
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.4831918780104472,
+                "observed_rate": 0.032532051282051284
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.7269543736408919,
+                "observed_rate": 0.07849358974358975
+              }
+            ]
+          },
+          "platt": {
+            "brier": 0.016960814568096654,
+            "ece_10_bins": 0.0010359892528252425,
+            "mean_predicted": 0.017868303392573837,
+            "observed_rate": 0.017868303392573837,
+            "reliability": [
+              {
+                "n": 31201,
+                "mean_predicted": 0.0025823993070825664,
+                "observed_rate": 0.001762764013973911
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.004129305122820353,
+                "observed_rate": 0.0029806736963558862
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.005437250274189728,
+                "observed_rate": 0.005320342296721259
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.006881173815309976,
+                "observed_rate": 0.006185699176308452
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.008562612440566776,
+                "observed_rate": 0.007403608858690427
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.010765788494706984,
+                "observed_rate": 0.010192307692307691
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.013920754286416719,
+                "observed_rate": 0.014326923076923077
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.018903495874178024,
+                "observed_rate": 0.019487179487179488
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.028341874409473528,
+                "observed_rate": 0.032532051282051284
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.0791603590284297,
+                "observed_rate": 0.07849358974358975
+              }
+            ]
+          },
+          "isotonic": {
+            "brier": 0.016909987214151996,
+            "ece_10_bins": 0.00022368893665936806,
+            "mean_predicted": 0.017868303392573837,
+            "observed_rate": 0.017868303392573837,
+            "reliability": [
+              {
+                "n": 31201,
+                "mean_predicted": 0.0017046566985064115,
+                "observed_rate": 0.001666613249575334
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.0029766168799568887,
+                "observed_rate": 0.0030127239511554115
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.00524333629900696,
+                "observed_rate": 0.005769045863914618
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.006232002086525812,
+                "observed_rate": 0.005704945354315567
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.007327093505047312,
+                "observed_rate": 0.00730745809429185
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.009795306132515483,
+                "observed_rate": 0.009743589743589744
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.014724861836578965,
+                "observed_rate": 0.014935897435897436
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.01945470190728811,
+                "observed_rate": 0.01926282051282051
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.032442869173739806,
+                "observed_rate": 0.03278846153846154
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.07878370023386408,
+                "observed_rate": 0.07849358974358975
+              }
+            ]
+          }
+        }
+      },
+      "test": {
+        "discrimination": {
+          "rows": 309558,
+          "positive_rows": 5556,
+          "prevalence_rows": 0.017948171263543505,
+          "auroc_hourly": 0.8039394731067023,
+          "auprc_hourly": 0.08573558655269237,
+          "auroc_patient_max_score": 0.816658191666475,
+          "auprc_patient_max_score": 0.430150453356842
+        },
+        "alerts": {
+          "threshold": 0.629168272018,
+          "patients": 8068,
+          "positive_patients": 587,
+          "negative_patients": 7481,
+          "patient_sensitivity_any_time": 0.6524701873935264,
+          "patient_early_detection_rate": 0.5093696763202725,
+          "false_alert_patients": 1368,
+          "false_alert_patient_rate": 0.18286325357572517,
+          "false_alerts_per_100_negative_patient_hours": 0.4955211121696073,
+          "negative_patient_hours": 276073.0,
+          "lead_time_eligible_patients": 497,
+          "lead_time_detected_patients": 344,
+          "lead_time_hours_median": 37.0,
+          "lead_time_hours_mean": 55.55523255813954,
+          "lead_time_hours_p25": 10.0,
+          "lead_time_hours_p75": 81.25,
+          "alerts_before_reference": 318,
+          "alerts_within_12h_before_reference": 70
+        },
+        "calibration": {
+          "raw_score": {
+            "brier": 0.10987532237624367,
+            "ece_10_bins": 0.24654026935765314,
+            "mean_predicted": 0.26448844062119664,
+            "observed_rate": 0.017948171263543505,
+            "reliability": [
+              {
+                "n": 30956,
+                "mean_predicted": 0.049852300436011646,
+                "observed_rate": 0.0010014213722703191
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.08396923604503992,
+                "observed_rate": 0.001453676185553689
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.11336757770930478,
+                "observed_rate": 0.003714950251970539
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.14431205011364148,
+                "observed_rate": 0.004716371624240858
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.1795668738668765,
+                "observed_rate": 0.00849592970668045
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.22379873659245603,
+                "observed_rate": 0.010498772451221088
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.281805426576469,
+                "observed_rate": 0.017217986820002584
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.36200897442207025,
+                "observed_rate": 0.02122367230908386
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.48062353701126287,
+                "observed_rate": 0.03136811500565337
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.7256015712081509,
+                "observed_rate": 0.07979324826360847
+              }
+            ]
+          },
+          "platt": {
+            "brier": 0.016982277733542567,
+            "ece_10_bins": 0.001902699182930271,
+            "mean_predicted": 0.017748859624468684,
+            "observed_rate": 0.017948171263543505,
+            "reliability": [
+              {
+                "n": 30956,
+                "mean_predicted": 0.002606569317039574,
+                "observed_rate": 0.0010014213722703191
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.004154295324969554,
+                "observed_rate": 0.001453676185553689
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.005475457803472609,
+                "observed_rate": 0.003714950251970539
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.006887077802849708,
+                "observed_rate": 0.004716371624240858
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.008544555598091882,
+                "observed_rate": 0.00849592970668045
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.010730048438704037,
+                "observed_rate": 0.010498772451221088
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.01383650851866634,
+                "observed_rate": 0.017217986820002584
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.018752647028568527,
+                "observed_rate": 0.02122367230908386
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.028099772474393298,
+                "observed_rate": 0.03136811500565337
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.0784039577100897,
+                "observed_rate": 0.07979324826360847
+              }
+            ]
+          },
+          "isotonic": {
+            "brier": 0.016975340310643083,
+            "ece_10_bins": 0.0014612605079659842,
+            "mean_predicted": 0.01777522512745234,
+            "observed_rate": 0.017948171263543505,
+            "reliability": [
+              {
+                "n": 30956,
+                "mean_predicted": 0.0017134722692880178,
+                "observed_rate": 0.0009368135418012663
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.003054868332582376,
+                "observed_rate": 0.0014859801007882155
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.005267517323867472,
+                "observed_rate": 0.0036180385062669594
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.0062311429714950045,
+                "observed_rate": 0.004780979454709911
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.007313466398180469,
+                "observed_rate": 0.00830210621527329
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.009713219380211706,
+                "observed_rate": 0.010886419434035404
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.01466607602143846,
+                "observed_rate": 0.016765732006719214
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.01931426117560842,
+                "observed_rate": 0.02148210363096007
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.032170658387648904,
+                "observed_rate": 0.031174285252786302
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.0783099895529571,
+                "observed_rate": 0.08005168793409788
+              }
+            ]
+          }
+        }
+      }
+    },
+    "xgb_clinical_v2": {
+      "fingerprint": "25981356a738b029",
+      "params": {
+        "objective": "binary:logistic",
+        "eval_metric": "aucpr",
+        "tree_method": "hist",
+        "max_depth": 6,
+        "eta": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 10,
+        "reg_lambda": 1.0,
+        "max_bin": 256,
+        "seed": 42
+      },
+      "rounds": 76,
+      "best_validation_aucpr": 0.10861761946300474,
+      "threshold": 0.03672081604599953,
+      "threshold_selection": {
+        "threshold": 0.03672081604599953,
+        "early_detected": 334,
+        "false_alert_patients": 1357,
+        "budget_used": 0.4893105300924173,
+        "candidates": 6782,
+        "feasible": 1960
+      },
+      "strict_threshold_selection": {
+        "threshold": 0.039101917296648026,
+        "early_detected": 319,
+        "false_alert_patients": 1243,
+        "budget_used": 0.4482041185739681,
+        "candidates": 6782,
+        "feasible": 1802
+      },
+      "threshold_profiles": {
+        "high_sensitivity": {
+          "name": "high_sensitivity",
+          "label_th": "v2 \u0e04\u0e27\u0e32\u0e21\u0e44\u0e27\u0e2a\u0e39\u0e07",
+          "threshold": 0.03672081604599953,
+          "rule": "validation, budget 0.5",
+          "validation": {
+            "patient_sensitivity_any_time": 0.7098976109215017,
+            "patient_early_detection_rate": 0.5699658703071673,
+            "false_alert_patient_rate": 0.18139286191685602,
+            "false_alerts_per_100_negative_patient_hours": 0.4893105300924173,
+            "lead_time_hours_median": 37.0
+          },
+          "test": {
+            "patient_sensitivity_any_time": 0.7120954003407155,
+            "patient_early_detection_rate": 0.5366269165247018,
+            "false_alert_patient_rate": 0.18633872476941585,
+            "false_alerts_per_100_negative_patient_hours": 0.5049389110851116,
+            "lead_time_hours_median": 30.0
+          }
+        },
+        "strict_budget": {
+          "name": "strict_budget",
+          "label_th": "v2 \u0e04\u0e38\u0e21\u0e01\u0e32\u0e23\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e1c\u0e34\u0e14\u0e40\u0e02\u0e49\u0e21",
+          "threshold": 0.039101917296648026,
+          "rule": "validation, budget 0.5 with a 10% safety margin (selected at 0.450)",
+          "validation": {
+            "patient_sensitivity_any_time": 0.6928327645051194,
+            "patient_early_detection_rate": 0.5443686006825939,
+            "false_alert_patient_rate": 0.16615425745221227,
+            "false_alerts_per_100_negative_patient_hours": 0.4482041185739681,
+            "lead_time_hours_median": 35.0
+          },
+          "test": {
+            "patient_sensitivity_any_time": 0.6916524701873935,
+            "patient_early_detection_rate": 0.5093696763202725,
+            "false_alert_patient_rate": 0.16949605667691486,
+            "false_alerts_per_100_negative_patient_hours": 0.4592988086484372,
+            "lead_time_hours_median": 30.0
+          }
+        }
+      },
+      "calibrator_default": "platt",
+      "platt": {
+        "slope": 0.9485966053724371,
+        "intercept": -0.2522373580700857
+      },
+      "top_features_by_gain": [
+        [
+          "ICULOS",
+          750.7365112304688
+        ],
+        [
+          "SIRS_count",
+          288.2181396484375
+        ],
+        [
+          "ShockIndex",
+          241.49880981445312
+        ],
+        [
+          "Lactate",
+          201.91175842285156
+        ],
+        [
+          "Temp",
+          193.72219848632812
+        ],
+        [
+          "Temp_delta6h",
+          148.1265869140625
+        ],
+        [
+          "Temp_max6h",
+          147.08303833007812
+        ],
+        [
+          "Unit1",
+          139.12265014648438
+        ],
+        [
+          "Unit2",
+          137.46176147460938
+        ],
+        [
+          "FiO2",
+          136.1790008544922
+        ],
+        [
+          "SOFA_partial",
+          128.82957458496094
+        ],
+        [
+          "SF_ratio",
+          105.34915161132812
+        ],
+        [
+          "SBP_min6h",
+          98.08734893798828
+        ],
+        [
+          "HCO3",
+          94.9427719116211
+        ],
+        [
+          "Creatinine",
+          94.32833099365234
+        ],
+        [
+          "HospAdmTime",
+          93.56804656982422
+        ],
+        [
+          "AST",
+          92.37821197509766
+        ],
+        [
+          "Lactate_change",
+          92.00179290771484
+        ],
+        [
+          "MAP_min6h",
+          90.59597778320312
+        ],
+        [
+          "SBP_std6h",
+          90.039306640625
+        ],
+        [
+          "SBP_delta6h",
+          89.83480834960938
+        ],
+        [
+          "SBP_delta1h",
+          87.70439147949219
+        ],
+        [
+          "PulsePressure",
+          87.3609848022461
+        ],
+        [
+          "Resp_mean6h",
+          87.30872344970703
+        ],
+        [
+          "MAP_std6h",
+          86.99462890625
+        ]
+      ],
+      "validation": {
+        "discrimination": {
+          "rows": 312005,
+          "positive_rows": 5575,
+          "prevalence_rows": 0.017868303392573837,
+          "auroc_hourly": 0.8310218042613994,
+          "auprc_hourly": 0.10877084436932409,
+          "auroc_patient_max_score": 0.8456721761112225,
+          "auprc_patient_max_score": 0.47664952026366747
+        },
+        "alerts": {
+          "threshold": 0.03672081604599953,
+          "patients": 8067,
+          "positive_patients": 586,
+          "negative_patients": 7481,
+          "patient_sensitivity_any_time": 0.7098976109215017,
+          "patient_early_detection_rate": 0.5699658703071673,
+          "false_alert_patients": 1357,
+          "false_alert_patient_rate": 0.18139286191685602,
+          "false_alerts_per_100_negative_patient_hours": 0.4893105300924173,
+          "negative_patient_hours": 277329.0,
+          "lead_time_eligible_patients": 504,
+          "lead_time_detected_patients": 370,
+          "lead_time_hours_median": 37.0,
+          "lead_time_hours_mean": 55.11891891891892,
+          "lead_time_hours_p25": 13.0,
+          "lead_time_hours_p75": 75.0,
+          "alerts_before_reference": 355,
+          "alerts_within_12h_before_reference": 70
+        },
+        "calibration": {
+          "raw_score": {
+            "brier": 0.01680868118869638,
+            "ece_10_bins": 0.003578603631460235,
+            "mean_predicted": 0.01935292792053951,
+            "observed_rate": 0.017868303392573837,
+            "reliability": [
+              {
+                "n": 31201,
+                "mean_predicted": 0.002872644552565431,
+                "observed_rate": 0.0017307137591743855
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.004003526042197467,
+                "observed_rate": 0.0018268645235729624
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.0049200467693693364,
+                "observed_rate": 0.002147367071568219
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.00597481540099232,
+                "observed_rate": 0.00391013108554213
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.007378551289823658,
+                "observed_rate": 0.005384442806320311
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.009324792430927166,
+                "observed_rate": 0.008205128205128205
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.012168455314941895,
+                "observed_rate": 0.013044871794871795
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.016547542906109578,
+                "observed_rate": 0.018205128205128204
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.026422912833662944,
+                "observed_rate": 0.03435897435897436
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.1039182870191498,
+                "observed_rate": 0.08987179487179488
+              }
+            ]
+          },
+          "platt": {
+            "brier": 0.016725431705036257,
+            "ece_10_bins": 0.0026289607123776903,
+            "mean_predicted": 0.017868303392573837,
+            "observed_rate": 0.017868303392573837,
+            "reliability": [
+              {
+                "n": 31201,
+                "mean_predicted": 0.0030132259916027504,
+                "observed_rate": 0.0017307137591743855
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.004129948734976532,
+                "observed_rate": 0.0018268645235729624
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.005022012639361455,
+                "observed_rate": 0.002147367071568219
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.006037914083668751,
+                "observed_rate": 0.00391013108554213
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.0073758475584832376,
+                "observed_rate": 0.005384442806320311
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.009209784583961012,
+                "observed_rate": 0.008205128205128205
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.011855293582923405,
+                "observed_rate": 0.013044871794871795
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.015869925594859557,
+                "observed_rate": 0.018205128205128204
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.024738740965399696,
+                "observed_rate": 0.03435897435897436
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.09143238386255179,
+                "observed_rate": 0.08987179487179488
+              }
+            ]
+          },
+          "isotonic": {
+            "brier": 0.01662887429654311,
+            "ece_10_bins": 0.00032238576622820476,
+            "mean_predicted": 0.017868303392573837,
+            "observed_rate": 0.017868303392573837,
+            "reliability": [
+              {
+                "n": 31201,
+                "mean_predicted": 0.0013952025603649403,
+                "observed_rate": 0.0013461107015800776
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.0019998539669177917,
+                "observed_rate": 0.0021153168167686934
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.002230711780698742,
+                "observed_rate": 0.0022435178359667958
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.0036428697841815387,
+                "observed_rate": 0.0035575782827473477
+              },
+              {
+                "n": 31201,
+                "mean_predicted": 0.005598306007196978,
+                "observed_rate": 0.0052882920419217334
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.008040813478586142,
+                "observed_rate": 0.00826923076923077
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.012983227534176769,
+                "observed_rate": 0.013237179487179488
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.018394275677789798,
+                "observed_rate": 0.017948717948717947
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.034351251699179436,
+                "observed_rate": 0.035352564102564106
+              },
+              {
+                "n": 31200,
+                "mean_predicted": 0.09004890844218674,
+                "observed_rate": 0.08932692307692308
+              }
+            ]
+          }
+        }
+      },
+      "test": {
+        "discrimination": {
+          "rows": 309558,
+          "positive_rows": 5556,
+          "prevalence_rows": 0.017948171263543505,
+          "auroc_hourly": 0.8327677894359842,
+          "auprc_hourly": 0.10221785571174702,
+          "auroc_patient_max_score": 0.8464323133653523,
+          "auprc_patient_max_score": 0.45843663955991865
+        },
+        "alerts": {
+          "threshold": 0.03672081604599953,
+          "patients": 8068,
+          "positive_patients": 587,
+          "negative_patients": 7481,
+          "patient_sensitivity_any_time": 0.7120954003407155,
+          "patient_early_detection_rate": 0.5366269165247018,
+          "false_alert_patients": 1394,
+          "false_alert_patient_rate": 0.18633872476941585,
+          "false_alerts_per_100_negative_patient_hours": 0.5049389110851116,
+          "negative_patient_hours": 276073.0,
+          "lead_time_eligible_patients": 497,
+          "lead_time_detected_patients": 373,
+          "lead_time_hours_median": 30.0,
+          "lead_time_hours_mean": 53.289544235924936,
+          "lead_time_hours_p25": 10.0,
+          "lead_time_hours_p75": 80.0,
+          "alerts_before_reference": 343,
+          "alerts_within_12h_before_reference": 80
+        },
+        "calibration": {
+          "raw_score": {
+            "brier": 0.017010142515235957,
+            "ece_10_bins": 0.0035470071488486045,
+            "mean_predicted": 0.019268565399724595,
+            "observed_rate": 0.017948171263543505,
+            "reliability": [
+              {
+                "n": 30956,
+                "mean_predicted": 0.0028602318258388426,
+                "observed_rate": 0.0010337252875048455
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.003996160310167614,
+                "observed_rate": 0.0009045096265667399
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.004936535609855965,
+                "observed_rate": 0.002487401473058535
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.0059999575800869995,
+                "observed_rate": 0.004264116810957488
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.007407783368402147,
+                "observed_rate": 0.006460783046905285
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.00935044047072032,
+                "observed_rate": 0.008172890554335186
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.012132870954837944,
+                "observed_rate": 0.01292156609381057
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.016387723382045652,
+                "observed_rate": 0.019802300038764698
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.02582728303084368,
+                "observed_rate": 0.032757228234534
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.1037896096973557,
+                "observed_rate": 0.09068001938297529
+              }
+            ]
+          },
+          "platt": {
+            "brier": 0.016907864837062733,
+            "ece_10_bins": 0.0025938323863904295,
+            "mean_predicted": 0.017797135012761183,
+            "observed_rate": 0.017948171263543505,
+            "reliability": [
+              {
+                "n": 30956,
+                "mean_predicted": 0.003000958244321361,
+                "observed_rate": 0.0010337252875048455
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.004122716041191344,
+                "observed_rate": 0.0009045096265667399
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.005037964858401631,
+                "observed_rate": 0.002487401473058535
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.0060620133172463965,
+                "observed_rate": 0.004264116810957488
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.007403574929936443,
+                "observed_rate": 0.006460783046905285
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.009233852938105431,
+                "observed_rate": 0.008172890554335186
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.011822422963805184,
+                "observed_rate": 0.01292156609381057
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.01572464082074996,
+                "observed_rate": 0.019802300038764698
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.024209499941603946,
+                "observed_rate": 0.032757228234534
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.09135628946543344,
+                "observed_rate": 0.09068001938297529
+              }
+            ]
+          },
+          "isotonic": {
+            "brier": 0.01682420313524634,
+            "ece_10_bins": 0.0006055270976619165,
+            "mean_predicted": 0.017771952175525525,
+            "observed_rate": 0.017948171263543505,
+            "reliability": [
+              {
+                "n": 30956,
+                "mean_predicted": 0.0013906284393354932,
+                "observed_rate": 0.0009368135418012663
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.001995975754882784,
+                "observed_rate": 0.0010337252875048455
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.0022316350156957004,
+                "observed_rate": 0.0026166171339966405
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.0036950442842175776,
+                "observed_rate": 0.004619459878537279
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.0056428346850879415,
+                "observed_rate": 0.005620881250807598
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.008061630018741118,
+                "observed_rate": 0.00849592970668045
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.012961471890987179,
+                "observed_rate": 0.013503036568032046
+              },
+              {
+                "n": 30956,
+                "mean_predicted": 0.0181325778230827,
+                "observed_rate": 0.019027006073136066
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.033691893215211606,
+                "observed_rate": 0.03298336294621224
+              },
+              {
+                "n": 30955,
+                "mean_predicted": 0.08991867552607458,
+                "observed_rate": 0.09064771442416411
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "test_comparison_v2_minus_v1": {
+    "iterations": 1000,
+    "seed": 42,
+    "direction": "model B minus model A",
+    "metrics": {
+      "patient_sensitivity_any_time": {
+        "difference": 0.05962521294718914,
+        "ci95_low": 0.030026162593503897,
+        "ci95_high": 0.09381524945491856
+      },
+      "patient_early_detection_rate": {
+        "difference": 0.027257240204429323,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05595844084999971
+      },
+      "false_alert_patient_rate": {
+        "difference": 0.0034754711936906824,
+        "ci95_low": -0.003869517953544275,
+        "ci95_high": 0.011598498586713442
+      },
+      "auroc_patient_max_score": {
+        "difference": 0.029774121698877276,
+        "ci95_low": 0.018245426163068366,
+        "ci95_high": 0.04196376749627206
+      }
+    }
+  },
+  "runtime_seconds": 125.1
+}

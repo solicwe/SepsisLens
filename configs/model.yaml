@@ -1,0 +1,28 @@
+# Model registry. active_model is what a new monitor session scores with. The presenter can pick
+# another entry in the monitor's settings; a session keeps the model it started with.
+# Add a model: put its artifacts in a folder with a manifest.json, add an entry here.
+# threshold_profile selects an operating point the training pipeline recorded in that manifest.
+active_model: xgb_clinical_v2_notime   # 2026-11-12: time-balanced v2, above NEWS2 on the MIMIC-IV and eICU demos (was xgb_clinical_v2)
+models:
+  xgb_clinical_v2:
+    kind: xgb_engineered             # sepsislens.ml.xgb_predictor.EngineeredXGBPredictor
+    artifact_dir: artifacts/xgb_clinical_v2
+    threshold_profile: high_sensitivity
+    label_th: "v2 ความไวสูง"
+  xgb_clinical_v2_strict:
+    kind: xgb_engineered
+    artifact_dir: artifacts/xgb_clinical_v2
+    threshold_profile: strict_budget
+    label_th: "v2 คุมการเตือนผิดเข้ม"
+  xgb_clinical_v2_noctx:             # red-team audit 2026-11-12: no Age, Gender, ICU hour, unit, admission time
+    kind: xgb_engineered               # trained by scripts/train_noctx.py on the same split
+    artifact_dir: artifacts/xgb_clinical_v2_noctx
+    label_th: "v2 ไม่ใช้บริบทการรับไว้"
+  xgb_clinical_v2_notime:            # external test 2026-11-12: no admission context, no features that track ICU time
+    kind: xgb_engineered               # trained by scripts/train_notime.py on the same split
+    artifact_dir: artifacts/xgb_clinical_v2_notime
+    label_th: "v2 time-balanced (ไม่ขึ้นกับเวลานอน ICU)"
+  xgb_frozen_v1:
+    kind: xgb_raw40                  # sepsislens.ml.xgb_predictor.FrozenXGBPredictor
+    artifact_dir: artifacts/xgb_frozen_v1
+    label_th: "V1 อ้างอิง (frozen)"

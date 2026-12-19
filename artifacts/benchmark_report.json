@@ -1,0 +1,750 @@
+{
+ "created": "2026-11-12 10:40",
+ "test_patients": 8068,
+ "test_rows": 309558,
+ "models": {
+  "xgb_frozen_v1": {
+   "threshold": 0.629168272018,
+   "auroc_hourly": 0.8039394731067023,
+   "auprc_hourly": 0.08573558655269237,
+   "prevalence_hourly": 0.017948171263543505,
+   "auroc_patient_max": 0.816658191666475,
+   "utility_official_hourly": 0.2817429987813696,
+   "utility_first_alert_pulse": 0.008037055879589196,
+   "alerts": {
+    "patients": 8068,
+    "septic": 587,
+    "alerted_patients": 1751,
+    "patient_sensitivity": 0.6524701873935264,
+    "patient_specificity": 0.8171367464242748,
+    "patient_ppv": 0.21873215305539692,
+    "number_needed_to_evaluate": 4.5718015665796345,
+    "false_alert_patients": 1368,
+    "alerts_per_100_patient_days": 13.575485046421026,
+    "false_alerts_per_100_negative_patient_hours": 0.4955211121696073,
+    "hourly_sensitivity": 0.38462922966162705,
+    "hourly_specificity": 0.9311747949026651,
+    "hourly_ppv": 0.09267129228100607,
+    "timing": {
+     "eligible_septic_patients": 497,
+     "alert_more_than_12h_before_reference": 248,
+     "alert_0_to_12h_before_reference": 70,
+     "alert_0_to_3h_after_reference": 26,
+     "alert_more_than_3h_after_reference": 0,
+     "no_alert": 153,
+     "lead_hours_median": 37.0,
+     "lead_hours_iqr": [
+      10.0,
+      81.25
+     ]
+    }
+   },
+   "bootstrap": {
+    "reps": 300,
+    "utility": [
+     0.24468777714270318,
+     0.31023013192457116
+    ],
+    "patient_sensitivity": [
+     0.6102055318069264,
+     0.687303813314123
+    ],
+    "false_alert_patient_rate": [
+     0.1741646848478634,
+     0.1914199549337276
+    ],
+    "auroc_hourly": [
+     0.787979163119227,
+     0.8180363828523901
+    ]
+   }
+  },
+  "xgb_clinical_v2": {
+   "threshold": 0.03672081604599953,
+   "auroc_hourly": 0.8327677894359842,
+   "auprc_hourly": 0.10221785571174702,
+   "prevalence_hourly": 0.017948171263543505,
+   "auroc_patient_max": 0.8464323133653523,
+   "utility_official_hourly": 0.36584517457200116,
+   "utility_first_alert_pulse": 0.010593225352263551,
+   "alerts": {
+    "patients": 8068,
+    "septic": 587,
+    "alerted_patients": 1812,
+    "patient_sensitivity": 0.7120954003407155,
+    "patient_specificity": 0.8136612752305842,
+    "patient_ppv": 0.2306843267108168,
+    "number_needed_to_evaluate": 4.3349282296650715,
+    "false_alert_patients": 1394,
+    "alerts_per_100_patient_days": 14.048417420967962,
+    "false_alerts_per_100_negative_patient_hours": 0.5049389110851116,
+    "hourly_sensitivity": 0.500179985601152,
+    "hourly_specificity": 0.9090696771731765,
+    "hourly_ppv": 0.09134836631385182,
+    "timing": {
+     "eligible_septic_patients": 497,
+     "alert_more_than_12h_before_reference": 263,
+     "alert_0_to_12h_before_reference": 80,
+     "alert_0_to_3h_after_reference": 30,
+     "alert_more_than_3h_after_reference": 0,
+     "no_alert": 124,
+     "lead_hours_median": 30.0,
+     "lead_hours_iqr": [
+      10.0,
+      80.0
+     ]
+    }
+   },
+   "bootstrap": {
+    "reps": 300,
+    "utility": [
+     0.3296479216195467,
+     0.396231126311593
+    ],
+    "patient_sensitivity": [
+     0.6766753280988157,
+     0.7413463352311702
+    ],
+    "false_alert_patient_rate": [
+     0.17862721836824394,
+     0.19566694114359945
+    ],
+    "auroc_hourly": [
+     0.8169213368429227,
+     0.846008283593775
+    ]
+   }
+  },
+  "xgb_clinical_v2_strict": {
+   "threshold": 0.039101917296648026,
+   "auroc_hourly": 0.8327677894359842,
+   "auprc_hourly": 0.10221785571174702,
+   "prevalence_hourly": 0.017948171263543505,
+   "auroc_patient_max": 0.8464323133653523,
+   "utility_official_hourly": 0.35863394895943185,
+   "utility_first_alert_pulse": 0.011713656960977306,
+   "alerts": {
+    "patients": 8068,
+    "septic": 587,
+    "alerted_patients": 1674,
+    "patient_sensitivity": 0.6916524701873935,
+    "patient_specificity": 0.8305039433230852,
+    "patient_ppv": 0.24253285543608125,
+    "number_needed_to_evaluate": 4.123152709359606,
+    "false_alert_patients": 1268,
+    "alerts_per_100_patient_days": 12.978504835927355,
+    "false_alerts_per_100_negative_patient_hours": 0.4592988086484372,
+    "hourly_sensitivity": 0.48272138228941686,
+    "hourly_specificity": 0.9153558200274998,
+    "hourly_ppv": 0.09439008939255297,
+    "timing": {
+     "eligible_septic_patients": 497,
+     "alert_more_than_12h_before_reference": 253,
+     "alert_0_to_12h_before_reference": 78,
+     "alert_0_to_3h_after_reference": 34,
+     "alert_more_than_3h_after_reference": 0,
+     "no_alert": 132,
+     "lead_hours_median": 30.0,
+     "lead_hours_iqr": [
+      9.0,
+      79.0
+     ]
+    }
+   },
+   "bootstrap": {
+    "reps": 300,
+    "utility": [
+     0.3215591341943833,
+     0.3894530904281095
+    ],
+    "patient_sensitivity": [
+     0.6552128326752701,
+     0.7224612725363206
+    ],
+    "false_alert_patient_rate": [
+     0.1612708065692751,
+     0.17793917528940492
+    ],
+    "auroc_hourly": [
+     0.8169213368429227,
+     0.846008283593775
+    ]
+   }
+  },
+  "xgb_clinical_v2_noctx": {
+   "threshold": 0.0442693792283535,
+   "auroc_hourly": 0.8046391459504485,
+   "auprc_hourly": 0.08309122458130039,
+   "prevalence_hourly": 0.017948171263543505,
+   "auroc_patient_max": 0.8223995962969903,
+   "utility_official_hourly": 0.2762745353225836,
+   "utility_first_alert_pulse": 0.010510405697977268,
+   "alerts": {
+    "patients": 8068,
+    "septic": 587,
+    "alerted_patients": 1780,
+    "patient_sensitivity": 0.6524701873935264,
+    "patient_specificity": 0.8132602593236198,
+    "patient_ppv": 0.2151685393258427,
+    "number_needed_to_evaluate": 4.6475195822454305,
+    "false_alert_patients": 1397,
+    "alerts_per_100_patient_days": 13.800321749074486,
+    "false_alerts_per_100_negative_patient_hours": 0.5060255801907466,
+    "hourly_sensitivity": 0.39488840892728583,
+    "hourly_specificity": 0.9231912947941132,
+    "hourly_ppv": 0.08589101158784841,
+    "timing": {
+     "eligible_septic_patients": 497,
+     "alert_more_than_12h_before_reference": 240,
+     "alert_0_to_12h_before_reference": 75,
+     "alert_0_to_3h_after_reference": 36,
+     "alert_more_than_3h_after_reference": 0,
+     "no_alert": 146,
+     "lead_hours_median": 30.0,
+     "lead_hours_iqr": [
+      8.0,
+      77.0
+     ]
+    }
+   },
+   "bootstrap": {
+    "reps": 300,
+    "utility": [
+     0.2409065301850205,
+     0.31081070947486605
+    ],
+    "patient_sensitivity": [
+     0.6118702106640322,
+     0.6847748927261296
+    ],
+    "false_alert_patient_rate": [
+     0.1785048168477652,
+     0.19549380099418076
+    ],
+    "auroc_hourly": [
+     0.787994982952902,
+     0.8189574809273023
+    ]
+   }
+  },
+  "sirs_ge_2_baseline": {
+   "threshold": 0.5,
+   "auroc_hourly": 0.618267354882555,
+   "auprc_hourly": 0.025338560531888425,
+   "prevalence_hourly": 0.017948171263543505,
+   "auroc_patient_max": 0.5860727926989144,
+   "utility_official_hourly": 0.0590853160752906,
+   "utility_first_alert_pulse": -0.009866187101497186,
+   "alerts": {
+    "patients": 8068,
+    "septic": 587,
+    "alerted_patients": 5983,
+    "patient_sensitivity": 0.9011925042589438,
+    "patient_specificity": 0.27095308113888517,
+    "patient_ppv": 0.08841718201571118,
+    "number_needed_to_evaluate": 11.310018903591683,
+    "false_alert_patients": 5454,
+    "alerts_per_100_patient_days": 46.386137654332956,
+    "false_alerts_per_100_negative_patient_hours": 1.9755644340446186,
+    "hourly_sensitivity": 0.5329373650107991,
+    "hourly_specificity": 0.7035973447543109,
+    "hourly_ppv": 0.03181544677010358,
+    "timing": {
+     "eligible_septic_patients": 497,
+     "alert_more_than_12h_before_reference": 348,
+     "alert_0_to_12h_before_reference": 100,
+     "alert_0_to_3h_after_reference": 15,
+     "alert_more_than_3h_after_reference": 0,
+     "no_alert": 34,
+     "lead_hours_median": 34.0,
+     "lead_hours_iqr": [
+      13.0,
+      81.0
+     ]
+    }
+   },
+   "bootstrap": {
+    "reps": 300,
+    "utility": [
+     0.014031420235709288,
+     0.10400964961352108
+    ],
+    "patient_sensitivity": [
+     0.8766402143217135,
+     0.9261296863361748
+    ],
+    "false_alert_patient_rate": [
+     0.7185431673504183,
+     0.739130220454067
+    ],
+    "auroc_hourly": [
+     0.6040614738607973,
+     0.6328070150418525
+    ]
+   }
+  }
+ },
+ "utility_implementation_check": {
+  "reproduced": 0.2817429987813696,
+  "documented": 0.281742998781368,
+  "abs_difference": 1.609823385706477e-15
+ },
+ "utility_at_validation_selected_threshold": {
+  "xgb_frozen_v1": {
+   "shipped_threshold": 0.629168272018,
+   "test_utility_at_shipped": 0.28174299878122516,
+   "validation_best_threshold": 0.44788214357275713,
+   "validation_best_utility": 0.32295160911372733,
+   "test_utility_at_validation_best": 0.31872374912674445
+  },
+  "xgb_clinical_v2": {
+   "shipped_threshold": 0.03672081604599953,
+   "test_utility_at_shipped": 0.36584517457168747,
+   "validation_best_threshold": 0.02207863730022259,
+   "validation_best_utility": 0.4025270143285741,
+   "test_utility_at_validation_best": 0.39748878976748886
+  },
+  "xgb_clinical_v2_noctx": {
+   "shipped_threshold": 0.0442693792283535,
+   "test_utility_at_shipped": 0.2762745353224928,
+   "validation_best_threshold": 0.025489072336178076,
+   "validation_best_utility": 0.34133427296151564,
+   "test_utility_at_validation_best": 0.3336608653464708
+  }
+ },
+ "decision_curve_hourly": {
+  "note": "hourly calibrated probability vs the hourly label; each hour treated as a decision",
+  "prevalence": 0.017948171263543505,
+  "models": {
+   "xgb_frozen_v1": [
+    {
+     "threshold_probability": 0.005,
+     "net_benefit": 0.013796084876537044,
+     "treat_all": 0.013013237450797493
+    },
+    {
+     "threshold_probability": 0.01,
+     "net_benefit": 0.011116860592564663,
+     "treat_all": 0.008028455821761116
+    },
+    {
+     "threshold_probability": 0.015,
+     "net_benefit": 0.008971625926902885,
+     "treat_all": 0.0029930672726330015
+    },
+    {
+     "threshold_probability": 0.02,
+     "net_benefit": 0.007343979981464026,
+     "treat_all": -0.002093702792302546
+    },
+    {
+     "threshold_probability": 0.03,
+     "net_benefit": 0.005272432666383057,
+     "treat_all": -0.012424565707687105
+    },
+    {
+     "threshold_probability": 0.04,
+     "net_benefit": 0.004162386370244025,
+     "treat_all": -0.02297065493380885
+    },
+    {
+     "threshold_probability": 0.05,
+     "net_benefit": 0.003290770099710929,
+     "treat_all": -0.033738767091006844
+    },
+    {
+     "threshold_probability": 0.075,
+     "net_benefit": 0.0019032367509874146,
+     "treat_all": -0.061677652688061066
+    },
+    {
+     "threshold_probability": 0.1,
+     "net_benefit": 0.00096625224064993,
+     "treat_all": -0.09116869859606277
+    }
+   ],
+   "xgb_clinical_v2": [
+    {
+     "threshold_probability": 0.005,
+     "net_benefit": 0.013946615600826998,
+     "treat_all": 0.013013237450797493
+    },
+    {
+     "threshold_probability": 0.01,
+     "net_benefit": 0.01175520965996418,
+     "treat_all": 0.008028455821761116
+    },
+    {
+     "threshold_probability": 0.015,
+     "net_benefit": 0.009829390606806895,
+     "treat_all": 0.0029930672726330015
+    },
+    {
+     "threshold_probability": 0.02,
+     "net_benefit": 0.008478448072966709,
+     "treat_all": -0.002093702792302546
+    },
+    {
+     "threshold_probability": 0.03,
+     "net_benefit": 0.006406507236157067,
+     "treat_all": -0.012424565707687105
+    },
+    {
+     "threshold_probability": 0.04,
+     "net_benefit": 0.005123703258624662,
+     "treat_all": -0.02297065493380885
+    },
+    {
+     "threshold_probability": 0.05,
+     "net_benefit": 0.004182193898873129,
+     "treat_all": -0.033738767091006844
+    },
+    {
+     "threshold_probability": 0.075,
+     "net_benefit": 0.0024570342055272184,
+     "treat_all": -0.061677652688061066
+    },
+    {
+     "threshold_probability": 0.1,
+     "net_benefit": 0.0014468658180014369,
+     "treat_all": -0.09116869859606277
+    }
+   ],
+   "xgb_clinical_v2_noctx": [
+    {
+     "threshold_probability": 0.005,
+     "net_benefit": 0.013749901342556143,
+     "treat_all": 0.013013237450797493
+    },
+    {
+     "threshold_probability": 0.01,
+     "net_benefit": 0.011124071917202768,
+     "treat_all": 0.008028455821761116
+    },
+    {
+     "threshold_probability": 0.015,
+     "net_benefit": 0.009274169625773614,
+     "treat_all": 0.0029930672726330015
+    },
+    {
+     "threshold_probability": 0.02,
+     "net_benefit": 0.007719960428107436,
+     "treat_all": -0.002093702792302546
+    },
+    {
+     "threshold_probability": 0.03,
+     "net_benefit": 0.005370577257377213,
+     "treat_all": -0.012424565707687105
+    },
+    {
+     "threshold_probability": 0.04,
+     "net_benefit": 0.00404353411423169,
+     "treat_all": -0.02297065493380885
+    },
+    {
+     "threshold_probability": 0.05,
+     "net_benefit": 0.0028235504544510148,
+     "treat_all": -0.033738767091006844
+    },
+    {
+     "threshold_probability": 0.075,
+     "net_benefit": 0.0013786876248838144,
+     "treat_all": -0.061677652688061066
+    },
+    {
+     "threshold_probability": 0.1,
+     "net_benefit": 0.0007171515515670733,
+     "treat_all": -0.09116869859606277
+    }
+   ],
+   "sirs_ge_2_baseline": [
+    {
+     "threshold_probability": 0.005,
+     "net_benefit": 0.00810252361439577,
+     "treat_all": 0.013013237450797493
+    },
+    {
+     "threshold_probability": 0.01,
+     "net_benefit": 0.006625021103729456,
+     "treat_all": 0.008028455821761116
+    },
+    {
+     "threshold_probability": 0.015,
+     "net_benefit": 0.005132518567574144,
+     "treat_all": 0.0029930672726330015
+    },
+    {
+     "threshold_probability": 0.02,
+     "net_benefit": 0.0036247864137029604,
+     "treat_all": -0.002093702792302546
+    },
+    {
+     "threshold_probability": 0.03,
+     "net_benefit": 0.0005626912146037555,
+     "treat_all": -0.012424565707687105
+    },
+    {
+     "threshold_probability": 0.04,
+     "net_benefit": -0.002563197634476686,
+     "treat_all": -0.02297065493380885
+    },
+    {
+     "threshold_probability": 0.05,
+     "net_benefit": -0.005754894669853556,
+     "treat_all": -0.033738767091006844
+    },
+    {
+     "threshold_probability": 0.075,
+     "net_benefit": -0.01403605454542597,
+     "treat_all": -0.061677652688061066
+    },
+    {
+     "threshold_probability": 0.1,
+     "net_benefit": -0.022777278858530196,
+     "treat_all": -0.09116869859606277
+    }
+   ]
+  }
+ },
+ "subgroups": {
+  "xgb_clinical_v2": {
+   "hospital A": {
+    "patients": 4061,
+    "septic_patients": 346,
+    "auroc_hourly": 0.8209353843693996,
+    "auroc_patient_max": 0.8398917838165848,
+    "mean_predicted_hourly": 0.020913008476201724,
+    "observed_hourly": 0.021081453682074064,
+    "patient_sensitivity": 0.7427745664739884,
+    "false_alert_patient_rate": 0.23822341857335128
+   },
+   "hospital B": {
+    "patients": 4007,
+    "septic_patients": 241,
+    "auroc_hourly": 0.8424197624752621,
+    "auroc_patient_max": 0.8486468798134873,
+    "mean_predicted_hourly": 0.014603853860845055,
+    "observed_hourly": 0.014737048665620095,
+    "patient_sensitivity": 0.6680497925311203,
+    "false_alert_patient_rate": 0.13515666489644185
+   },
+   "age < 65": {
+    "patients": 4322,
+    "septic_patients": 299,
+    "auroc_hourly": 0.841476342269794,
+    "auroc_patient_max": 0.8513472283533562,
+    "mean_predicted_hourly": 0.017831634078896822,
+    "observed_hourly": 0.01761458785585809,
+    "patient_sensitivity": 0.7157190635451505,
+    "false_alert_patient_rate": 0.18841660452398706
+   },
+   "age >= 65": {
+    "patients": 3746,
+    "septic_patients": 288,
+    "auroc_hourly": 0.8235704301952489,
+    "auroc_patient_max": 0.8410142945504787,
+    "mean_predicted_hourly": 0.017759635117710695,
+    "observed_hourly": 0.01831077072434065,
+    "patient_sensitivity": 0.7083333333333334,
+    "false_alert_patient_rate": 0.18392134181607867
+   },
+   "female": {
+    "patients": 3543,
+    "septic_patients": 230,
+    "auroc_hourly": 0.8282058306030163,
+    "auroc_patient_max": 0.8475393377865851,
+    "mean_predicted_hourly": 0.017924410791851128,
+    "observed_hourly": 0.015784933029186408,
+    "patient_sensitivity": 0.7130434782608696,
+    "false_alert_patient_rate": 0.18834892846362813
+   },
+   "male": {
+    "patients": 4525,
+    "septic_patients": 357,
+    "auroc_hourly": 0.8357471320710348,
+    "auroc_patient_max": 0.8461114292166003,
+    "mean_predicted_hourly": 0.017696382203088844,
+    "observed_hourly": 0.019660612795314326,
+    "patient_sensitivity": 0.711484593837535,
+    "false_alert_patient_rate": 0.1847408829174664
+   },
+   "MICU": {
+    "patients": 2510,
+    "septic_patients": 189,
+    "auroc_hourly": 0.8215499480637048,
+    "auroc_patient_max": 0.8275225739680716,
+    "mean_predicted_hourly": 0.018723143279261695,
+    "observed_hourly": 0.01858775209309673,
+    "patient_sensitivity": 0.7407407407407407,
+    "false_alert_patient_rate": 0.23869021973287377
+   },
+   "SICU": {
+    "patients": 2441,
+    "septic_patients": 130,
+    "auroc_hourly": 0.8174920500496126,
+    "auroc_patient_max": 0.8272026761641647,
+    "mean_predicted_hourly": 0.014110876826752081,
+    "observed_hourly": 0.01335388329632903,
+    "patient_sensitivity": 0.5769230769230769,
+    "false_alert_patient_rate": 0.11250540891389009
+   },
+   "unit unknown": {
+    "patients": 3117,
+    "septic_patients": 268,
+    "auroc_hourly": 0.8402057583091523,
+    "auroc_patient_max": 0.8652158652158652,
+    "mean_predicted_hourly": 0.019882894381578878,
+    "observed_hourly": 0.020948769095640325,
+    "patient_sensitivity": 0.7574626865671642,
+    "false_alert_patient_rate": 0.20358020358020357
+   }
+  },
+  "xgb_frozen_v1": {
+   "hospital A": {
+    "patients": 4061,
+    "septic_patients": 346,
+    "auroc_hourly": 0.796956859993175,
+    "auroc_patient_max": 0.8175495374944569,
+    "mean_predicted_hourly": 0.021174252552749864,
+    "observed_hourly": 0.021081453682074064,
+    "patient_sensitivity": 0.7225433526011561,
+    "false_alert_patient_rate": 0.2519515477792732
+   },
+   "hospital B": {
+    "patients": 4007,
+    "septic_patients": 241,
+    "auroc_hourly": 0.8103171368329001,
+    "auroc_patient_max": 0.815611069120301,
+    "mean_predicted_hourly": 0.014238369611273767,
+    "observed_hourly": 0.014737048665620095,
+    "patient_sensitivity": 0.5518672199170125,
+    "false_alert_patient_rate": 0.11471056824216676
+   },
+   "age < 65": {
+    "patients": 4322,
+    "septic_patients": 299,
+    "auroc_hourly": 0.8128976890257512,
+    "auroc_patient_max": 0.8195950209373029,
+    "mean_predicted_hourly": 0.01726044509546003,
+    "observed_hourly": 0.01761458785585809,
+    "patient_sensitivity": 0.6655518394648829,
+    "false_alert_patient_rate": 0.18568232662192394
+   },
+   "age >= 65": {
+    "patients": 3746,
+    "septic_patients": 288,
+    "auroc_hourly": 0.7937930628744972,
+    "auroc_patient_max": 0.8135061210719106,
+    "mean_predicted_hourly": 0.018279757866958738,
+    "observed_hourly": 0.01831077072434065,
+    "patient_sensitivity": 0.6388888888888888,
+    "false_alert_patient_rate": 0.17958357432041644
+   },
+   "female": {
+    "patients": 3543,
+    "septic_patients": 230,
+    "auroc_hourly": 0.8036572806147169,
+    "auroc_patient_max": 0.8229642121287681,
+    "mean_predicted_hourly": 0.01706813835640886,
+    "observed_hourly": 0.015784933029186408,
+    "patient_sensitivity": 0.6565217391304348,
+    "false_alert_patient_rate": 0.18593419861153032
+   },
+   "male": {
+    "patients": 4525,
+    "septic_patients": 357,
+    "auroc_hourly": 0.803569051936307,
+    "auroc_patient_max": 0.8123363548874444,
+    "mean_predicted_hourly": 0.018287725548929278,
+    "observed_hourly": 0.019660612795314326,
+    "patient_sensitivity": 0.6498599439775911,
+    "false_alert_patient_rate": 0.18042226487523993
+   },
+   "MICU": {
+    "patients": 2510,
+    "septic_patients": 189,
+    "auroc_hourly": 0.7786875939891907,
+    "auroc_patient_max": 0.7896853892114557,
+    "mean_predicted_hourly": 0.01926565705533131,
+    "observed_hourly": 0.01858775209309673,
+    "patient_sensitivity": 0.708994708994709,
+    "false_alert_patient_rate": 0.2800517018526497
+   },
+   "SICU": {
+    "patients": 2441,
+    "septic_patients": 130,
+    "auroc_hourly": 0.7841303482663651,
+    "auroc_patient_max": 0.7799504044203309,
+    "mean_predicted_hourly": 0.014869921442257017,
+    "observed_hourly": 0.01335388329632903,
+    "patient_sensitivity": 0.5384615384615384,
+    "false_alert_patient_rate": 0.11077455646906101
+   },
+   "unit unknown": {
+    "patients": 3117,
+    "septic_patients": 268,
+    "auroc_hourly": 0.8245151413609935,
+    "auroc_patient_max": 0.8486690800123636,
+    "mean_predicted_hourly": 0.018759244881316042,
+    "observed_hourly": 0.020948769095640325,
+    "patient_sensitivity": 0.667910447761194,
+    "false_alert_patient_rate": 0.16216216216216217
+   }
+  }
+ },
+ "artifact_probes": {
+  "auroc_icu_hour_alone": 0.6182173428967769,
+  "auroc_lab_orders_last_24h_alone": 0.6013969057145332,
+  "auroc_v2_without_context_features": 0.8046391459504485,
+  "auprc_v2_without_context_features": 0.08309122458130039,
+  "context_features_removed": [
+   "Age",
+   "Gender",
+   "HospAdmTime",
+   "ICULOS",
+   "Unit1",
+   "Unit2"
+  ]
+ },
+ "explanation_audit": {
+  "xgb_clinical_v2": {
+   "first_alerts": 1812,
+   "median_share_of_positive_push_from_admission_context": 0.16034185886383057,
+   "alerts_where_context_is_the_largest_driver": 0.33002207505518766,
+   "median_share_from_never_measured_inputs": 0.0376349575817585,
+   "alerts_where_an_unmeasured_input_is_the_largest_driver": 0.003863134657836645,
+   "strongest_measured_driver_age_hours_median": 0.0,
+   "strongest_measured_driver_older_than_12h": 0.07605633802816901,
+   "most_frequent_largest_drivers": [
+    "Temp_max6h",
+    "ShockIndex",
+    "HospAdmTime",
+    "ICULOS",
+    "Temp",
+    "Lactate",
+    "Creatinine",
+    "EtCO2"
+   ]
+  },
+  "xgb_frozen_v1": {
+   "first_alerts": 1751,
+   "median_share_of_positive_push_from_admission_context": 0.320071816444397,
+   "alerts_where_context_is_the_largest_driver": 0.38492290119931466,
+   "median_share_from_never_measured_inputs": 0.08270516246557236,
+   "alerts_where_an_unmeasured_input_is_the_largest_driver": 0.003997715591090805,
+   "strongest_measured_driver_age_hours_median": 0.0,
+   "strongest_measured_driver_older_than_12h": 0.0399529964747356,
+   "most_frequent_largest_drivers": [
+    "Temp",
+    "HospAdmTime",
+    "HR",
+    "ICULOS",
+    "FiO2",
+    "Creatinine",
+    "Unit1",
+    "Resp"
+   ]
+  }
+ },
+ "runtime_seconds": 185.9
+}

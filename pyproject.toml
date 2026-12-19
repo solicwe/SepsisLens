@@ -1,0 +1,33 @@
+[project]
+name = "sepsislens"
+version = "2.0.0"
+description = "SepsisLens: sepsis early-warning and clinical decision support research prototype (not for clinical use)"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.61",
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "scikit-learn>=1.5",
+    "xgboost>=3.0",
+    "joblib>=1.4",
+    "plotly>=6.0",
+    "pyyaml>=6.0",
+    "pyarrow>=17",
+    "certifi",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

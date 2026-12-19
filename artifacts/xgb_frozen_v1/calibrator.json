@@ -1,0 +1,15 @@
+{
+  "method": "platt",
+  "params": {
+    "slope": 0.8331540493516102,
+    "intercept": -3.4885118642604587
+  },
+  "provenance": {
+    "fitted_on": "validation",
+    "n_rows": 312005,
+    "n_patients": 8067,
+    "n_positive_rows": 5575,
+    "model_fingerprint": "0420184d24151033",
+    "created": "2026-11-11T13:56:28+00:00"
+  }
+}

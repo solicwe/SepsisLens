@@ -1,0 +1,24 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[ui]
+hideTopBar = true
+
+[server]
+runOnSave = false
+# The app folder holds 40,336 patient files. Watching it for code changes blocked the server for
+# seconds whenever a browser session started (widgets stayed grey placeholders). A demo does not
+# need live code reload.
+fileWatcherType = "none"
+
+[theme]
+base = "dark"
+primaryColor = "#4FD1FF"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#0C1319"
+textColor = "#E6EDF2"
+font = "sans-serif"

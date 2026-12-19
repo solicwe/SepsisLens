@@ -1,0 +1,69 @@
+# MIMIC-IV (and the open-access MIMIC-IV Clinical Database Demo, 100 patients).
+# Download: python scripts/fetch_mimic_iv_demo.py   (the script asks before downloading)
+#
+# Item IDs follow the MIT-LCP mimic-code concept definitions. They were NOT checked
+# against a downloaded release while this file was written. Before any analysis run
+#   python -c "from sepsislens.infrastructure.config import load_dataset_adapter as l; print(l('datasets/mimic_iv.yaml').verify_item_labels().to_string())"
+# and confirm every label matches the variable it is mapped to.
+adapter: mimic_iv
+root: data/mimic-iv-clinical-database-demo-2.2
+site: MIMIC
+aggregate: last
+
+care_units:                 # exact icustays.first_careunit names (PhysioNet: Unit1 = MICU, Unit2 = SICU, others missing)
+  Unit1: ["Medical Intensive Care Unit (MICU)"]
+  Unit2: ["Surgical Intensive Care Unit (SICU)", "Trauma SICU (TSICU)"]
+
+weight_itemids: [226512]    # Admission Weight (Kg)
+urine_output_itemids: [226559, 226560, 226561, 226584, 226563, 226564, 226565, 226567, 226557, 226558, 227488, 227489]
+
+chartevents:
+  HR:         {itemids: [220045], unit: "/min"}
+  SBP:        {itemids: [220179, 220050], unit: "mmHg"}
+  DBP:        {itemids: [220180, 220051], unit: "mmHg"}
+  MAP:        {itemids: [220181, 220052], unit: "mmHg"}
+  Resp:       {itemids: [220210], unit: "/min"}
+  O2Sat:      {itemids: [220277], unit: "%"}
+  Temp:                     # checked 2026-11-12: 223762 Temperature Celsius, 223761 Temperature Fahrenheit
+    - {itemids: [223762], unit: "C"}
+    - {itemids: [223761], unit: "F"}
+  FiO2:       {itemids: [223835], unit: "%"}
+  EtCO2:      {itemids: [228640], unit: "mmHg"}
+  gcs_eye:    {itemids: [220739]}
+  gcs_verbal: {itemids: [223900]}
+  gcs_motor:  {itemids: [223901]}
+
+labevents:
+  Lactate:          {itemids: [50813], unit: "mmol/L"}
+  Creatinine:       {itemids: [50912], unit: "mg/dL"}
+  BUN:              {itemids: [51006], unit: "mg/dL"}
+  Bilirubin_total:  {itemids: [50885], unit: "mg/dL"}
+  Bilirubin_direct: {itemids: [50883], unit: "mg/dL"}
+  Platelets:        {itemids: [51265], unit: "K/uL"}
+  WBC:              {itemids: [51301], unit: "K/uL"}
+  Bands:            {itemids: [51144], unit: "%"}
+  Hgb:              {itemids: [51222], unit: "g/dL"}
+  Hct:              {itemids: [51221], unit: "%"}
+  Glucose:          {itemids: [50931], unit: "mg/dL"}
+  HCO3:             {itemids: [50882], unit: "mEq/L"}
+  Chloride:         {itemids: [50902], unit: "mEq/L"}
+  Potassium:        {itemids: [50971], unit: "mEq/L"}
+  Calcium:          {itemids: [50893], unit: "mg/dL"}
+  Magnesium:        {itemids: [50960], unit: "mg/dL"}
+  Phosphate:        {itemids: [50970], unit: "mg/dL"}
+  AST:              {itemids: [50878], unit: "IU/L"}
+  Alkalinephos:     {itemids: [50863], unit: "IU/L"}
+  PTT:              {itemids: [51275], unit: "sec"}
+  Fibrinogen:       {itemids: [51214], unit: "mg/dL"}
+  pH:               {itemids: [50820], unit: ""}
+  PaCO2:            {itemids: [50818], unit: "mmHg"}
+  PaO2:             {itemids: [50821], unit: "mmHg"}
+  BaseExcess:       {itemids: [50802], unit: "mEq/L"}
+  SaO2:             {itemids: [50817], unit: "%"}
+
+# Sepsis-3 labels for evaluation (sepsislens.ml.training.sepsis3). Item labels checked against the
+# demo release's d_items on 2026-11-12: 221906 Norepinephrine, 221289 Epinephrine, 221662 Dopamine,
+# 221653 Dobutamine (rates in mcg/kg/min); 225792 Invasive Ventilation.
+labels:
+  vasopressor_itemids: {221906: norepinephrine, 221289: epinephrine, 221662: dopamine, 221653: dobutamine}
+  ventilation_itemids: [225792]

@@ -1,0 +1,6 @@
+# PhysioNet/CinC Challenge 2019 (doi:10.13026/v64v-d857). 40,336 ICU stays, two hospital systems.
+adapter: physionet2019
+root: "."                    # relative to the project root
+sites:
+  A: training_setA
+  B: training_setB

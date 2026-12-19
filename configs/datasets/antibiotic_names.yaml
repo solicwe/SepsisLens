@@ -1,0 +1,17 @@
+# Systemic antibacterial drug names (generic and common US brand names, lower-case substrings) used to
+# find "antibiotic given" when building Sepsis-3 suspicion-of-infection labels on research datasets.
+# Abridged from the MIT-LCP mimic-code concept `medication/antibiotic` list. The evaluation prints
+# every drug name that matched so the list can be reviewed against each dataset.
+names: [amikacin, amoxicillin, ampicillin, augmentin, azithromycin, zithromax, aztreonam, azactam, bactrim, septra,
+        cefaclor, cefadroxil, cefazolin, ancef, cefdinir, omnicef, cefepime, maxipime, cefotaxime, claforan,
+        cefotetan, cefoxitin, mefoxin, cefpodoxime, cefprozil, ceftaroline, teflaro, ceftazidime, fortaz, tazicef,
+        ceftriaxone, rocephin, cefuroxime, zinacef, ceftin, cephalexin, keflex, chloramphenicol, ciprofloxacin, cipro,
+        clarithromycin, biaxin, clindamycin, cleocin, colistin, polymyxin, daptomycin, cubicin, dicloxacillin,
+        doxycycline, vibramycin, ertapenem, invanz, erythromycin, fosfomycin, gentamicin, garamycin, imipenem,
+        primaxin, levofloxacin, levaquin, linezolid, zyvox, meropenem, merrem, metronidazole, flagyl, minocycline,
+        moxifloxacin, avelox, nafcillin, nitrofurantoin, macrobid, ofloxacin, oxacillin, penicillin, piperacillin,
+        tazobactam, zosyn, rifampin, streptomycin, sulfamethoxazole, trimethoprim, tetracycline, tigecycline,
+        tobramycin, unasyn, vancomycin, vancocin]
+# Routes and forms that are not systemic treatment (mimic-code excludes the same kinds).
+exclude_routes: [OU, OS, OD, AU, AS, AD, TP, OPHTH, TOPICAL, "EYE", "EAR", NU, IH]
+exclude_words: [cream, ointment, gel, ophth, otic, desensitization, lotion, eye drop, irrigation, lock]

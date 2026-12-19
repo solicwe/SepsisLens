@@ -1,0 +1,39 @@
+# Clinical cut-offs. Every number is a published criterion; change one only with a
+# documented local reason. Keys must match sepsislens.domain.thresholds.ClinicalThresholds.
+# Evidence and page references: docs/CLINICAL_EVIDENCE.md
+thresholds:
+  # SIRS: Bone RC, et al. Chest 1992;101:1644-55 (doi:10.1378/chest.101.6.1644)
+  #   verified against secondary reproductions only (original paywalled), see docs/CLINICAL_EVIDENCE.md
+  sirs_temp_high: 38.0        # degC, criterion "> 38"
+  sirs_temp_low: 36.0         # degC, criterion "< 36"
+  sirs_hr: 90                 # /min, "> 90"
+  sirs_rr: 20                 # /min, "> 20"
+  sirs_paco2: 32              # mmHg, "< 32"
+  sirs_wbc_high: 12           # x10^3/uL, "> 12"
+  sirs_wbc_low: 4             # x10^3/uL, "< 4"
+  sirs_bands: 10              # %, "> 10"
+  sirs_required: 2
+  # qSOFA: Seymour CW, et al. JAMA 2016;315:762-74; Singer M, et al. JAMA 2016;315:801-10 Box 4
+  #   verified in the JAMA full text (altered mentation = any GCS < 15)
+  qsofa_rr: 22                # /min, ">= 22"
+  qsofa_sbp: 100              # mmHg, "<= 100"
+  qsofa_gcs: 15               # altered mentation is GCS "< 15"
+  qsofa_required: 2
+  # Sepsis-induced hypoperfusion: SSC 2026 (Intensive Care Med 2026;52:863-936), Recommendation 10 rationale
+  hypotension_map: 65         # mmHg, "< 65"
+  hypotension_sbp: 90         # mmHg, "< 90"
+  lactate_elevated: 2.0       # mmol/L, "> 2"  (Sepsis-3 septic shock threshold)
+  lactate_high: 4.0           # mmol/L, ">= 4" (historical resuscitation threshold)
+  # Borderline pressure: qSOFA SBP <= 100; SOFA cardiovascular MAP < 70 (Vincent 1996)
+  borderline_sbp: 100
+  borderline_map: 70
+  # Expanded diagnostic criteria: Levy MM, et al. Intensive Care Med 2003;29:530-8, Table 1
+  #   verified via Weiss 2010 (BMC Anesthesiol 10:22) reproduction; oliguria is < 0.5 mL/kg/h for >= 2 h
+  aptt_prolonged: 60          # s, "> 60"
+  oliguria_ml_kg_h: 0.5       # mL/kg/h, "< 0.5"
+  # SSC 2026 Recommendations 13 and 14
+  older_adult_age: 65
+  map_target: 65
+  map_target_older_low: 60
+  # SpO2/FiO2 surrogate validity: Pandharipande PP, et al. Crit Care Med 2009;37:1317-21 (verified, PMC3776410)
+  sf_max_spo2: 98

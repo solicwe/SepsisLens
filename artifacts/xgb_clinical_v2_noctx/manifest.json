@@ -1,0 +1,39 @@
+{
+  "model_id": "xgb_clinical_v2_noctx",
+  "kind": "xgb_engineered",
+  "files": {
+    "xgb_model.json": "f7d59d3da9e1a2ed93fabf2c4453d27a85e883db88697670c0f74d8f88ee700a",
+    "feature_spec.json": "a8292f4a30279b1544e2275cd8aac289a0d7b74cbd3d55e46fffa8a05c7892e5",
+    "calibrator.json": "eb8df21e3e7b6cdd8b231162df085ba1d28193411390f2625cc672b0e4f36398"
+  },
+  "threshold": 0.0442693792283535,
+  "calibrator": "calibrator.json",
+  "description": "v2 recipe without admission-context inputs (Age, Gender, HospAdmTime, ICULOS, Unit1, Unit2).",
+  "extra": {
+    "split_seed": 42,
+    "false_alarm_budget": 0.5,
+    "rounds": 101,
+    "threshold_profiles": {
+      "high_sensitivity": {
+        "name": "high_sensitivity",
+        "label_th": "v2 ไม่ใช้บริบทการรับไว้",
+        "threshold": 0.0442693792283535,
+        "rule": "validation, budget 0.5",
+        "validation": {
+          "patient_sensitivity_any_time": 0.6723549488054608,
+          "patient_early_detection_rate": 0.5051194539249146,
+          "false_alert_patient_rate": 0.18286325357572517,
+          "false_alerts_per_100_negative_patient_hours": 0.49327693822139046,
+          "lead_time_hours_median": 31.0
+        },
+        "test": {
+          "patient_sensitivity_any_time": 0.6524701873935264,
+          "patient_early_detection_rate": 0.4735945485519591,
+          "false_alert_patient_rate": 0.18673974067638016,
+          "false_alerts_per_100_negative_patient_hours": 0.5060255801907466,
+          "lead_time_hours_median": 30.0
+        }
+      }
+    }
+  }
+}

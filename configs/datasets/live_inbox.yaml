@@ -1,0 +1,67 @@
+# Live inbox: the hospital interface engine writes FHIR R4 bundles (*.json) and/or HL7 v2
+# messages (*.hl7) here; the monitor in `source: live` mode reads it (see docs/LIVE_INTEGRATION.md).
+#
+# THE CODE TABLES BELOW MUST BE CONFIRMED BY THE HOSPITAL'S LIS / INTERFACE TEAM before any use.
+# LOINC (results) and ATC (medicines) are the standard codes; a hospital that sends local codes
+# adds them to `codes:` next to the standard ones. A unit the converter does not know rejects that
+# value and is counted, never guessed.
+adapter: thai_hospital
+site: "LIVE"
+format: auto                       # *.json = FHIR R4 Bundle, *.hl7 / *.txt = HL7 v2
+path: live_inbox/*                 # relative to the program folder
+encoding: utf-8-sig
+aggregate: last                    # several results in one ICU hour: keep the last
+reject_implausible: true
+time:
+  assume_offset: "+07:00"          # for timestamps sent without an offset (Thailand)
+  dayfirst: false
+static:
+  Unit1: {value: 1}                # this ward is a medical ICU (set per ward)
+  Unit2: {value: 0}
+  HospAdmTime: {value: 0}          # hours from hospital to ICU admission when the feed does not carry it
+
+codes:
+  HR:              {codes: ["8867-4"],            unit: "/min"}
+  Resp:            {codes: ["9279-1"],            unit: "/min"}
+  O2Sat:           {codes: ["59408-5"],           unit: "%"}      # pulse oximetry
+  SaO2:            {codes: ["2708-6"],            unit: "%"}      # arterial blood gas
+  Temp:            {codes: ["8310-5"],            unit: "C"}
+  SBP:             {codes: ["8480-6"],            unit: "mmHg"}
+  DBP:             {codes: ["8462-4"],            unit: "mmHg"}
+  MAP:             {codes: ["8478-0"],            unit: "mmHg"}
+  FiO2:            {codes: ["3150-0"],            unit: "%"}
+  GCS:             {codes: ["9269-2"],            unit: ""}
+  WBC:             {codes: ["6690-2"],            unit: "x10^3/uL"}
+  Platelets:       {codes: ["777-3"],             unit: "x10^3/uL"}
+  Hgb:             {codes: ["718-7"],             unit: "g/dL"}
+  Hct:             {codes: ["4544-3"],            unit: "%"}
+  Creatinine:      {codes: ["2160-0"],            unit: "mg/dL"}
+  BUN:             {codes: ["3094-0"],            unit: "mg/dL"}
+  Lactate:         {codes: ["2524-7", "32693-4"], unit: "mmol/L"}
+  Bilirubin_total: {codes: ["1975-2"],            unit: "mg/dL"}
+  Bilirubin_direct: {codes: ["1968-7"],           unit: "mg/dL"}
+  Glucose:         {codes: ["2345-7"],            unit: "mg/dL"}
+  Potassium:       {codes: ["2823-3"],            unit: "mmol/L"}
+  Chloride:        {codes: ["2075-0"],            unit: "mmol/L"}
+  Calcium:         {codes: ["17861-6"],           unit: "mg/dL"}
+  Magnesium:       {codes: ["19123-9"],           unit: "mg/dL"}
+  Phosphate:       {codes: ["2777-1"],            unit: "mg/dL"}
+  HCO3:            {codes: ["1963-8"],            unit: "mmol/L"}
+  BaseExcess:      {codes: ["1925-7"],            unit: "mmol/L"}
+  pH:              {codes: ["2744-1"],            unit: ""}
+  PaCO2:           {codes: ["2019-8"],            unit: "mmHg"}
+  PaO2:            {codes: ["2703-7"],            unit: "mmHg"}
+  AST:             {codes: ["1920-8"],            unit: "U/L"}
+  Alkalinephos:    {codes: ["6768-6"],            unit: "U/L"}
+  PTT:             {codes: ["3173-2"],            unit: "s"}
+  Fibrinogen:      {codes: ["3255-7"],            unit: "mg/dL"}
+  TroponinI:       {codes: ["10839-9"],           unit: "ng/mL"}
+  # EtCO2 is not mapped: confirm the code your monitors send before adding it.
+
+# Care events from the feed (FHIR MedicationAdministration / Procedure / Specimen, HL7 RXA / OBR).
+care_codes:
+  antibiotic:  {code_prefixes: ["J01"]}                         # ATC J01: antibacterials for systemic use
+  vasopressor: {codes: ["C01CA03", "C01CA24", "C01CA04", "C01CA07", "C01CA06", "H01BA01"]}
+               # norepinephrine, epinephrine, dopamine, dobutamine, phenylephrine, vasopressin
+  fluid:       {codes: ["B05BB01"]}                             # crystalloid electrolyte solutions; volume in mL or L
+  culture:     {codes: ["600-7"]}                               # LOINC: bacteria identified in blood by culture

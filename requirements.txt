@@ -1,0 +1,13 @@
+# Runtime (monitor)
+streamlit==1.66.1
+pandas==3.1.1
+numpy==2.4.6
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+plotly==7.1.0
+PyYAML==6.0.3
+certifi
+# Training pipeline cache and tests
+pyarrow==26.0.1
+pytest==9.2.0

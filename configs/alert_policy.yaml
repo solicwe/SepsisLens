@@ -1,0 +1,40 @@
+# Alert tier policy (sepsislens.domain.alert_policy). A project policy for prioritising
+# attention; it is not a validated diagnostic rule. Set a switch to false to mute a trigger.
+tiers:
+  watch_on_sirs: true
+  watch_on_qsofa: true
+  watch_on_sofa: true
+  watch_on_bedside: true
+  warning_on_sepsis3_screen: true
+  critical_requires_screen: true     # hypotension alone is not labelled "possible septic shock"
+  # V3, after the red-team audit (2026-11-12). Project policy: awaiting clinical sign-off.
+  map_consistency_check: true        # MAP < 65 that disagrees with the same hour's SBP/DBP (DBP + PP/3 >= 65)
+                                     # asks to confirm the pressure instead of making the tier CRITICAL
+  ai_in_tier: true                   # false = AI runs silently (silent-mode study); usually set per ward
+  critical_hold_hours: 2             # keep CRITICAL this long after it was last met (stops hour-to-hour flapping)
+  alert_expire_hours: 6              # an alert nobody acknowledged stops holding the tier after this many
+                                     # hours without its trigger; it is kept and shown as expired
+  rearm_hours: 6                     # after an alert is closed, the trigger must be off this long before a
+                                     # new crossing raises a new alert
+  snooze_hours: 12                   # acknowledgement "not sepsis now": no new AI alert for this long
+
+# Data freshness badge on the monitor.
+freshness:
+  key_labs: [Lactate, WBC, Creatinine, Bilirubin_total, Platelets]
+  lab_stale_hours: 24                # project default: the routine-lab validity window
+
+# Workup recommender: how old a result may be before a repeat is suggested (hours).
+# All three are project defaults, not guideline numbers. The 2018 SSC bundle says to remeasure
+# lactate when the first value is > 2 mmol/L but gives no interval; SSC 2026 Rec 51 says "serial".
+workup:
+  lactate_repeat_hours: 4
+  routine_lab_hours: 24
+  blood_gas_hours: 12
+
+# False-alarm budget used when a threshold is selected on validation data.
+# 0.5 first-alert events per 100 negative patient-hours is the V1 project constraint.
+false_alarm_budget:
+  events_per_100_negative_patient_hours: 0.5
+  # Second, more conservative operating point: select the threshold at budget x (1 - margin), so the
+  # budget still holds when new patients differ a little from the validation patients.
+  strict_margin: 0.10

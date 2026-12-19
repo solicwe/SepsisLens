@@ -1,0 +1,31 @@
+# Patient data and raw datasets: never commit these
+training_setA/
+training_setB/
+data/
+data_cache/
+simulation_runs/
+study_export/
+*.psv
+*.parquet
+*.csv.gz
+*.db
+*.sqlite*
+*_patient_ids.csv
+docs/screenshots/
+docs/red_team/*
+!docs/red_team/probes/
+docs/red_team/probes/*
+!docs/red_team/probes/*.py
+
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/

@@ -1,0 +1,60 @@
+{
+  "model_id": "xgb_clinical_v2",
+  "kind": "xgb_engineered",
+  "files": {
+    "xgb_model.json": "f0e07840516918d4853e6346b2ad2030ef3ba0c0f2348d8b3384945c3a304f7b",
+    "feature_spec.json": "3c59bd466d7cd0d5e4677284d46a6f3d10c3b25eae95a9dd8f882e148d5c7027",
+    "calibrator.json": "2b1bf9543736c5b951325f4b6293debb4623b81416e98542c6d4cd54c058bad7"
+  },
+  "threshold": 0.03672081604599953,
+  "calibrator": "calibrator.json",
+  "description": "XGBoost on causal, physiology-only engineered features (SIRS/qSOFA/partial SOFA, shock index, trends).",
+  "extra": {
+    "split_seed": 42,
+    "false_alarm_budget": 0.5,
+    "strict_margin": 0.1,
+    "rounds": 76,
+    "threshold_profiles": {
+      "high_sensitivity": {
+        "name": "high_sensitivity",
+        "label_th": "v2 ความไวสูง",
+        "threshold": 0.03672081604599953,
+        "rule": "validation, budget 0.5",
+        "validation": {
+          "patient_sensitivity_any_time": 0.7098976109215017,
+          "patient_early_detection_rate": 0.5699658703071673,
+          "false_alert_patient_rate": 0.18139286191685602,
+          "false_alerts_per_100_negative_patient_hours": 0.4893105300924173,
+          "lead_time_hours_median": 37.0
+        },
+        "test": {
+          "patient_sensitivity_any_time": 0.7120954003407155,
+          "patient_early_detection_rate": 0.5366269165247018,
+          "false_alert_patient_rate": 0.18633872476941585,
+          "false_alerts_per_100_negative_patient_hours": 0.5049389110851116,
+          "lead_time_hours_median": 30.0
+        }
+      },
+      "strict_budget": {
+        "name": "strict_budget",
+        "label_th": "v2 คุมการเตือนผิดเข้ม",
+        "threshold": 0.039101917296648026,
+        "rule": "validation, budget 0.5 with a 10% safety margin (selected at 0.450)",
+        "validation": {
+          "patient_sensitivity_any_time": 0.6928327645051194,
+          "patient_early_detection_rate": 0.5443686006825939,
+          "false_alert_patient_rate": 0.16615425745221227,
+          "false_alerts_per_100_negative_patient_hours": 0.4482041185739681,
+          "lead_time_hours_median": 35.0
+        },
+        "test": {
+          "patient_sensitivity_any_time": 0.6916524701873935,
+          "patient_early_detection_rate": 0.5093696763202725,
+          "false_alert_patient_rate": 0.16949605667691486,
+          "false_alerts_per_100_negative_patient_hours": 0.4592988086484372,
+          "lead_time_hours_median": 30.0
+        }
+      }
+    }
+  }
+}

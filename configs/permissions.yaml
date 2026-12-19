@@ -1,0 +1,25 @@
+# Who may do what on the monitor (sepsislens.infrastructure.auth).
+# PROJECT DEFAULT, awaiting sign-off by the hospital's clinical governance (who may tick
+# "suspected infection", set time zero, or snooze an alert is a clinical decision).
+# Actions: view, bedside, suspect_infection, care_record, time_zero, care_void,
+#          ack_assessed, ack_treating, ack_not_sepsis, ward_control, ward_setup, bed_manage, system
+# Every role can always view. In auth mode "demo" every action is allowed and the screen says so.
+roles:
+  nurse:
+    - bedside            # symptoms, GCS E/V/M, urine, CRT, weight, vasopressor dose, fluid-overload risks
+    - care_record        # cultures taken, antimicrobial given, fluid volume, lactate sent, vasopressor started
+    - ack_assessed       # "assessed, keep watching"
+  doctor:
+    - bedside
+    - suspect_infection
+    - care_record
+    - time_zero
+    - care_void
+    - ack_assessed
+    - ack_treating
+    - ack_not_sepsis
+  admin:
+    - ward_control
+    - ward_setup
+    - bed_manage
+    - system

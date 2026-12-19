@@ -1,0 +1,20 @@
+{
+ "results": {
+  "v2 recipe": {
+   "features": 101,
+   "trees": 76,
+   "validation_auroc_hourly": 0.8310218042613994,
+   "validation_auprc_hourly": 0.10877084436932409,
+   "validation_auroc_patient": 0.8456721761112225
+  },
+  "v2 + bedside scores": {
+   "features": 111,
+   "trees": 7,
+   "validation_auroc_hourly": 0.8165220475521003,
+   "validation_auprc_hourly": 0.10955396227358613,
+   "validation_auroc_patient": 0.8388217158097442
+  }
+ },
+ "split": "train -> validation only",
+ "runtime_seconds": 64.9
+}
