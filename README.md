@@ -21,7 +21,7 @@ The screen text is in Thai. The project was developed by a team of two.
 | `xgb_clinical_v2_noctx` | Without admission context | Comparison |
 | `xgb_clinical_v2_notime` | Time-balanced variant | Default in the monitor |
 
-The default is set in `configs/model.yaml`. To use the frozen model, choose "V1 (frozen)" in the
+The default is set in `configs/model.yaml`. To use the frozen model, choose the entry ending in "(frozen)" in the
 ward set-up menu.
 
 ## Results
